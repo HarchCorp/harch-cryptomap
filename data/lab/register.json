@@ -1,4 +1,10 @@
 {
+ "lab://certs/ca_root_rsa3072.pem": {
+  "protects": "lab root of trust",
+  "sensitivity": 5,
+  "horizon": 2036,
+  "complexity": 3
+ },
  "lab://certs/legacy_payment_rsa1024.pem": {
   "protects": "legacy cardholder data flows",
   "sensitivity": 5,

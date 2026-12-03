@@ -1,12 +1,12 @@
 {
- "engine": "harch-crypto-engine/0.1.0",
+ "engine": "harch-crypto-engine/0.2.0",
  "scope": "lab://",
  "summary": {
-  "total": 13,
-  "quantum_vulnerable": 10,
+  "total": 16,
+  "quantum_vulnerable": 13,
   "weak_keys": 2,
   "already_pqc": 1,
-  "generated_at": "2026-12-03T09:21:33.441148+00:00"
+  "generated_at": "2026-12-03T10:50:38.995281+00:00"
  },
  "priorities": [
   {
@@ -19,8 +19,10 @@
     "algorithm": "rsaEncryption",
     "key_size": 1024,
     "signature": "sha256WithRSAEncryption",
-    "expires": "2036-11-30T09:21:33+00:00",
+    "expires": "2036-11-30T10:50:38+00:00",
     "subject": "CN=legacy-payment.lab.harch",
+    "issuer": "CN=lab-root-ca.harch",
+    "spki_sha256": "072f945e299de8830c8567f153b752e95caf5e6257cc7d4d5cb07737b3fd31c3",
     "source": "certfile"
    },
    "ctx": {
@@ -39,6 +41,35 @@
   },
   {
    "rank": 2,
+   "score": 107,
+   "deadline": 2030,
+   "asset": {
+    "kind": "certificate",
+    "location": "lab://certs/ca_root_rsa3072.pem",
+    "algorithm": "rsaEncryption",
+    "key_size": 3072,
+    "signature": "sha256WithRSAEncryption",
+    "expires": "2036-11-30T10:50:38+00:00",
+    "subject": "CN=lab-root-ca.harch",
+    "issuer": "CN=lab-root-ca.harch",
+    "spki_sha256": "a09a624fba8d7514daaec246b173c059066a9b57df51d4a103d30087e56df487",
+    "source": "certfile"
+   },
+   "ctx": {
+    "protects": "lab root of trust",
+    "sensitivity": 5,
+    "horizon": 2036,
+    "complexity": 3
+   },
+   "reasons": [
+    "quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2035 (NIST IR 8547)",
+    "protected data must stay confidential past 2036 — harvest-now-decrypt-later exposure",
+    "confidentiality horizon (2036) exceeds the mechanism's disallowance date",
+    "replacement complexity tier 3/3 — longer work starts earlier"
+   ]
+  },
+  {
+   "rank": 3,
    "score": 106,
    "deadline": 2030,
    "asset": {
@@ -46,6 +77,7 @@
     "location": "lab://certs/legacy_payment_rsa1024.key",
     "algorithm": "rsa",
     "key_size": 1024,
+    "spki_sha256": "072f945e299de8830c8567f153b752e95caf5e6257cc7d4d5cb07737b3fd31c3",
     "source": "certfile"
    },
    "ctx": {},
@@ -57,7 +89,7 @@
    ]
   },
   {
-   "rank": 3,
+   "rank": 4,
    "score": 103,
    "deadline": 2030,
    "asset": {
@@ -82,7 +114,7 @@
    ]
   },
   {
-   "rank": 4,
+   "rank": 5,
    "score": 96,
    "deadline": 2030,
    "asset": {
@@ -107,7 +139,7 @@
    ]
   },
   {
-   "rank": 5,
+   "rank": 6,
    "score": 86,
    "deadline": 2030,
    "asset": {
@@ -116,8 +148,10 @@
     "algorithm": "rsaEncryption",
     "key_size": 2048,
     "signature": "sha256WithRSAEncryption",
-    "expires": "2036-11-30T09:21:33+00:00",
+    "expires": "2036-11-30T10:50:38+00:00",
     "subject": "CN=portal.lab.harch",
+    "issuer": "CN=lab-root-ca.harch",
+    "spki_sha256": "4f1bd272e545d715ec3ef4d58d006575199f267de0a5eddcd7549eb7da3be67b",
     "source": "certfile"
    },
    "ctx": {
@@ -134,7 +168,7 @@
    ]
   },
   {
-   "rank": 6,
+   "rank": 7,
    "score": 86,
    "deadline": 2030,
    "asset": {
@@ -158,7 +192,7 @@
    ]
   },
   {
-   "rank": 7,
+   "rank": 8,
    "score": 86,
    "deadline": 2030,
    "asset": {
@@ -183,33 +217,15 @@
    ]
   },
   {
-   "rank": 8,
-   "score": 81,
-   "deadline": 2030,
-   "asset": {
-    "kind": "private-key",
-    "location": "lab://certs/portal_rsa2048.key",
-    "algorithm": "rsa",
-    "key_size": 2048,
-    "source": "certfile"
-   },
-   "ctx": {},
-   "reasons": [
-    "quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2035 (NIST IR 8547)",
-    "protected data must stay confidential past 2030 — harvest-now-decrypt-later exposure",
-    "replacement complexity tier 2/3 — longer work starts earlier"
-   ]
-  },
-  {
    "rank": 9,
    "score": 81,
    "deadline": 2030,
    "asset": {
     "kind": "private-key",
-    "location": "lab://certs/api_ecdsa_p256.key",
-    "algorithm": "ec",
-    "key_size": 256,
-    "curve": "prime256v1",
+    "location": "lab://certs/ca_root_rsa3072.key",
+    "algorithm": "rsa",
+    "key_size": 3072,
+    "spki_sha256": "a09a624fba8d7514daaec246b173c059066a9b57df51d4a103d30087e56df487",
     "source": "certfile"
    },
    "ctx": {},
@@ -221,6 +237,45 @@
   },
   {
    "rank": 10,
+   "score": 81,
+   "deadline": 2030,
+   "asset": {
+    "kind": "private-key",
+    "location": "lab://certs/portal_rsa2048.key",
+    "algorithm": "rsa",
+    "key_size": 2048,
+    "spki_sha256": "4f1bd272e545d715ec3ef4d58d006575199f267de0a5eddcd7549eb7da3be67b",
+    "source": "certfile"
+   },
+   "ctx": {},
+   "reasons": [
+    "quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2035 (NIST IR 8547)",
+    "protected data must stay confidential past 2030 — harvest-now-decrypt-later exposure",
+    "replacement complexity tier 2/3 — longer work starts earlier"
+   ]
+  },
+  {
+   "rank": 11,
+   "score": 81,
+   "deadline": 2030,
+   "asset": {
+    "kind": "private-key",
+    "location": "lab://certs/api_ecdsa_p256.key",
+    "algorithm": "ec",
+    "key_size": 256,
+    "curve": "prime256v1",
+    "spki_sha256": "5789704a746594618473230b38801b24da791429b069f22dbe3de01c841dac8f",
+    "source": "certfile"
+   },
+   "ctx": {},
+   "reasons": [
+    "quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2035 (NIST IR 8547)",
+    "protected data must stay confidential past 2030 — harvest-now-decrypt-later exposure",
+    "replacement complexity tier 2/3 — longer work starts earlier"
+   ]
+  },
+  {
+   "rank": 12,
    "score": 81,
    "deadline": 2030,
    "asset": {
@@ -238,7 +293,30 @@
    ]
   },
   {
-   "rank": 11,
+   "rank": 13,
+   "score": 81,
+   "deadline": 2030,
+   "asset": {
+    "kind": "tls-endpoint",
+    "location": "127.0.0.1:18443",
+    "algorithm": "rsaEncryption",
+    "key_size": 2048,
+    "signature": "sha256WithRSAEncryption",
+    "protocol": "TLSv1.3",
+    "cipher": "TLS_AES_256_GCM_SHA384",
+    "expires": "2036-11-30T10:50:38+00:00",
+    "spki_sha256": "4f1bd272e545d715ec3ef4d58d006575199f267de0a5eddcd7549eb7da3be67b",
+    "source": "tls"
+   },
+   "ctx": {},
+   "reasons": [
+    "quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2035 (NIST IR 8547)",
+    "protected data must stay confidential past 2030 — harvest-now-decrypt-later exposure",
+    "replacement complexity tier 2/3 — longer work starts earlier"
+   ]
+  },
+  {
+   "rank": 14,
    "score": 56,
    "deadline": 2030,
    "asset": {
@@ -247,8 +325,10 @@
     "algorithm": "id-ecPublicKey",
     "key_size": 256,
     "signature": "ecdsa-with-SHA256",
-    "expires": "2036-11-30T09:21:33+00:00",
+    "expires": "2036-11-30T10:50:38+00:00",
     "subject": "CN=api.lab.harch",
+    "issuer": "CN=api.lab.harch",
+    "spki_sha256": "5789704a746594618473230b38801b24da791429b069f22dbe3de01c841dac8f",
     "source": "certfile"
    },
    "ctx": {
@@ -263,7 +343,7 @@
    ]
   },
   {
-   "rank": 12,
+   "rank": 15,
    "score": 20,
    "deadline": 2035,
    "asset": {
@@ -284,7 +364,7 @@
    ]
   },
   {
-   "rank": 13,
+   "rank": 16,
    "score": 0,
    "deadline": null,
    "asset": {
@@ -304,6 +384,622 @@
    "reasons": [
     "post-quantum standard (FIPS 203/204/205) — no migration needed"
    ]
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "algo:ec-256",
+    "type": "algorithm",
+    "label": "EC 256",
+    "family": "ec",
+    "key_size": 256,
+    "quantum_vulnerable": true
+   },
+   {
+    "id": "algo:ec-null",
+    "type": "algorithm",
+    "label": "EC",
+    "family": "ec",
+    "key_size": null,
+    "quantum_vulnerable": true
+   },
+   {
+    "id": "algo:hmac-null",
+    "type": "algorithm",
+    "label": "HMAC",
+    "family": "hmac",
+    "key_size": null,
+    "quantum_vulnerable": false
+   },
+   {
+    "id": "algo:ml-kem-null",
+    "type": "algorithm",
+    "label": "ML-KEM",
+    "family": "ml-kem",
+    "key_size": null,
+    "quantum_vulnerable": false
+   },
+   {
+    "id": "algo:rsa-1024",
+    "type": "algorithm",
+    "label": "RSA 1024",
+    "family": "rsa",
+    "key_size": 1024,
+    "quantum_vulnerable": true
+   },
+   {
+    "id": "algo:rsa-2048",
+    "type": "algorithm",
+    "label": "RSA 2048",
+    "family": "rsa",
+    "key_size": 2048,
+    "quantum_vulnerable": true
+   },
+   {
+    "id": "algo:rsa-3072",
+    "type": "algorithm",
+    "label": "RSA 3072",
+    "family": "rsa",
+    "key_size": 3072,
+    "quantum_vulnerable": true
+   },
+   {
+    "id": "algo:rsa-null",
+    "type": "algorithm",
+    "label": "RSA",
+    "family": "rsa",
+    "key_size": null,
+    "quantum_vulnerable": true
+   },
+   {
+    "id": "algo:sha1-null",
+    "type": "algorithm",
+    "label": "SHA1",
+    "family": "sha1",
+    "key_size": null,
+    "quantum_vulnerable": false
+   },
+   {
+    "id": "asset:127.0.0.1:18443",
+    "type": "tls-endpoint",
+    "label": "127.0.0.1:18443",
+    "location": "127.0.0.1:18443",
+    "algorithm": "rsaEncryption",
+    "key_size": 2048
+   },
+   {
+    "id": "asset:lab://certs/api_ecdsa_p256.key",
+    "type": "private-key",
+    "label": "api_ecdsa_p256.key",
+    "location": "lab://certs/api_ecdsa_p256.key",
+    "algorithm": "ec",
+    "key_size": 256
+   },
+   {
+    "id": "asset:lab://certs/api_ecdsa_p256.pem",
+    "type": "certificate",
+    "label": "CN=api.lab.harch",
+    "location": "lab://certs/api_ecdsa_p256.pem",
+    "algorithm": "id-ecPublicKey",
+    "key_size": 256
+   },
+   {
+    "id": "asset:lab://certs/ca_root_rsa3072.key",
+    "type": "private-key",
+    "label": "ca_root_rsa3072.key",
+    "location": "lab://certs/ca_root_rsa3072.key",
+    "algorithm": "rsa",
+    "key_size": 3072
+   },
+   {
+    "id": "asset:lab://certs/ca_root_rsa3072.pem",
+    "type": "certificate",
+    "label": "CN=lab-root-ca.harch",
+    "location": "lab://certs/ca_root_rsa3072.pem",
+    "algorithm": "rsaEncryption",
+    "key_size": 3072
+   },
+   {
+    "id": "asset:lab://certs/legacy_payment_rsa1024.key",
+    "type": "private-key",
+    "label": "legacy_payment_rsa1024.key",
+    "location": "lab://certs/legacy_payment_rsa1024.key",
+    "algorithm": "rsa",
+    "key_size": 1024
+   },
+   {
+    "id": "asset:lab://certs/legacy_payment_rsa1024.pem",
+    "type": "certificate",
+    "label": "CN=legacy-payment.lab.harch",
+    "location": "lab://certs/legacy_payment_rsa1024.pem",
+    "algorithm": "rsaEncryption",
+    "key_size": 1024
+   },
+   {
+    "id": "asset:lab://certs/portal_rsa2048.key",
+    "type": "private-key",
+    "label": "portal_rsa2048.key",
+    "location": "lab://certs/portal_rsa2048.key",
+    "algorithm": "rsa",
+    "key_size": 2048
+   },
+   {
+    "id": "asset:lab://certs/portal_rsa2048.pem",
+    "type": "certificate",
+    "label": "CN=portal.lab.harch",
+    "location": "lab://certs/portal_rsa2048.pem",
+    "algorithm": "rsaEncryption",
+    "key_size": 2048
+   },
+   {
+    "id": "asset:lab://src/legacy_gateway.js",
+    "type": "source-reference",
+    "label": "legacy_gateway.js",
+    "location": "lab://src/legacy_gateway.js",
+    "algorithm": "rsa",
+    "key_size": null
+   },
+   {
+    "id": "asset:lab://src/legacy_gateway.js#2",
+    "type": "source-reference",
+    "label": "legacy_gateway.js",
+    "location": "lab://src/legacy_gateway.js",
+    "algorithm": "sha1",
+    "key_size": null
+   },
+   {
+    "id": "asset:lab://src/payments_service.py",
+    "type": "source-reference",
+    "label": "payments_service.py",
+    "location": "lab://src/payments_service.py",
+    "algorithm": "rsa",
+    "key_size": null
+   },
+   {
+    "id": "asset:lab://src/pqc_pilot.go",
+    "type": "source-reference",
+    "label": "pqc_pilot.go",
+    "location": "lab://src/pqc_pilot.go",
+    "algorithm": "ml-kem",
+    "key_size": null
+   },
+   {
+    "id": "asset:lab://tokens/keys_jwk.json",
+    "type": "jwk",
+    "label": "keys_jwk.json",
+    "location": "lab://tokens/keys_jwk.json",
+    "algorithm": "ES256",
+    "key_size": null
+   },
+   {
+    "id": "asset:lab://tokens/legacy_hs256.json",
+    "type": "jwt",
+    "label": "legacy_hs256.json",
+    "location": "lab://tokens/legacy_hs256.json",
+    "algorithm": "HS256",
+    "key_size": null
+   },
+   {
+    "id": "asset:lab://tokens/session_rs256.json",
+    "type": "jwt",
+    "label": "session_rs256.json",
+    "location": "lab://tokens/session_rs256.json",
+    "algorithm": "RS256",
+    "key_size": null
+   },
+   {
+    "id": "sys:customer-portal-sessions",
+    "type": "system",
+    "label": "customer portal sessions"
+   },
+   {
+    "id": "sys:internal-api-authentication",
+    "type": "system",
+    "label": "internal API authentication"
+   },
+   {
+    "id": "sys:lab-root-of-trust",
+    "type": "system",
+    "label": "lab root of trust"
+   },
+   {
+    "id": "sys:legacy-cardholder-data-flows",
+    "type": "system",
+    "label": "legacy cardholder data flows"
+   },
+   {
+    "id": "sys:legacy-gateway-sessions",
+    "type": "system",
+    "label": "legacy gateway sessions"
+   },
+   {
+    "id": "sys:legacy-mobile-sessions",
+    "type": "system",
+    "label": "legacy mobile sessions"
+   },
+   {
+    "id": "sys:payment-service-key-material",
+    "type": "system",
+    "label": "payment service key material"
+   },
+   {
+    "id": "sys:portal-session-tokens",
+    "type": "system",
+    "label": "portal session tokens"
+   },
+   {
+    "id": "sys:pqc-pilot-channel",
+    "type": "system",
+    "label": "pqc pilot channel"
+   }
+  ],
+  "edges": [
+   {
+    "from": "asset:127.0.0.1:18443",
+    "to": "algo:rsa-2048",
+    "type": "uses_algorithm",
+    "evidence": "inventory"
+   },
+   {
+    "from": "asset:127.0.0.1:18443",
+    "to": "asset:lab://certs/portal_rsa2048.pem",
+    "type": "serves",
+    "evidence": "spki-sha256:4f1bd272e545"
+   },
+   {
+    "from": "asset:lab://certs/api_ecdsa_p256.key",
+    "to": "algo:ec-256",
+    "type": "uses_algorithm",
+    "evidence": "inventory"
+   },
+   {
+    "from": "asset:lab://certs/api_ecdsa_p256.pem",
+    "to": "algo:ec-256",
+    "type": "uses_algorithm",
+    "evidence": "inventory"
+   },
+   {
+    "from": "asset:lab://certs/api_ecdsa_p256.pem",
+    "to": "asset:lab://certs/api_ecdsa_p256.key",
+    "type": "key_match",
+    "evidence": "spki-sha256:5789704a7465"
+   },
+   {
+    "from": "asset:lab://certs/ca_root_rsa3072.key",
+    "to": "algo:rsa-3072",
+    "type": "uses_algorithm",
+    "evidence": "inventory"
+   },
+   {
+    "from": "asset:lab://certs/ca_root_rsa3072.pem",
+    "to": "algo:rsa-3072",
+    "type": "uses_algorithm",
+    "evidence": "inventory"
+   },
+   {
+    "from": "asset:lab://certs/ca_root_rsa3072.pem",
+    "to": "asset:lab://certs/ca_root_rsa3072.key",
+    "type": "key_match",
+    "evidence": "spki-sha256:a09a624fba8d"
+   },
+   {
+    "from": "asset:lab://certs/legacy_payment_rsa1024.key",
+    "to": "algo:rsa-1024",
+    "type": "uses_algorithm",
+    "evidence": "inventory"
+   },
+   {
+    "from": "asset:lab://certs/legacy_payment_rsa1024.pem",
+    "to": "algo:rsa-1024",
+    "type": "uses_algorithm",
+    "evidence": "inventory"
+   },
+   {
+    "from": "asset:lab://certs/legacy_payment_rsa1024.pem",
+    "to": "asset:lab://certs/ca_root_rsa3072.pem",
+    "type": "issued_by",
+    "evidence": "issuer-dn-match"
+   },
+   {
+    "from": "asset:lab://certs/legacy_payment_rsa1024.pem",
+    "to": "asset:lab://certs/legacy_payment_rsa1024.key",
+    "type": "key_match",
+    "evidence": "spki-sha256:072f945e299d"
+   },
+   {
+    "from": "asset:lab://certs/portal_rsa2048.key",
+    "to": "algo:rsa-2048",
+    "type": "uses_algorithm",
+    "evidence": "inventory"
+   },
+   {
+    "from": "asset:lab://certs/portal_rsa2048.pem",
+    "to": "algo:rsa-2048",
+    "type": "uses_algorithm",
+    "evidence": "inventory"
+   },
+   {
+    "from": "asset:lab://certs/portal_rsa2048.pem",
+    "to": "asset:lab://certs/ca_root_rsa3072.pem",
+    "type": "issued_by",
+    "evidence": "issuer-dn-match"
+   },
+   {
+    "from": "asset:lab://certs/portal_rsa2048.pem",
+    "to": "asset:lab://certs/portal_rsa2048.key",
+    "type": "key_match",
+    "evidence": "spki-sha256:4f1bd272e545"
+   },
+   {
+    "from": "asset:lab://src/legacy_gateway.js",
+    "to": "algo:rsa-null",
+    "type": "uses_algorithm",
+    "evidence": "inventory"
+   },
+   {
+    "from": "asset:lab://src/legacy_gateway.js#2",
+    "to": "algo:sha1-null",
+    "type": "uses_algorithm",
+    "evidence": "inventory"
+   },
+   {
+    "from": "asset:lab://src/payments_service.py",
+    "to": "algo:rsa-null",
+    "type": "uses_algorithm",
+    "evidence": "inventory"
+   },
+   {
+    "from": "asset:lab://src/pqc_pilot.go",
+    "to": "algo:ml-kem-null",
+    "type": "uses_algorithm",
+    "evidence": "inventory"
+   },
+   {
+    "from": "asset:lab://tokens/keys_jwk.json",
+    "to": "algo:ec-null",
+    "type": "uses_algorithm",
+    "evidence": "inventory"
+   },
+   {
+    "from": "asset:lab://tokens/legacy_hs256.json",
+    "to": "algo:hmac-null",
+    "type": "uses_algorithm",
+    "evidence": "inventory"
+   },
+   {
+    "from": "asset:lab://tokens/session_rs256.json",
+    "to": "algo:rsa-null",
+    "type": "uses_algorithm",
+    "evidence": "inventory"
+   },
+   {
+    "from": "sys:customer-portal-sessions",
+    "to": "asset:lab://certs/portal_rsa2048.pem",
+    "type": "protects",
+    "evidence": "asset-register"
+   },
+   {
+    "from": "sys:internal-api-authentication",
+    "to": "asset:lab://certs/api_ecdsa_p256.pem",
+    "type": "protects",
+    "evidence": "asset-register"
+   },
+   {
+    "from": "sys:lab-root-of-trust",
+    "to": "asset:lab://certs/ca_root_rsa3072.pem",
+    "type": "protects",
+    "evidence": "asset-register"
+   },
+   {
+    "from": "sys:legacy-cardholder-data-flows",
+    "to": "asset:lab://certs/legacy_payment_rsa1024.pem",
+    "type": "protects",
+    "evidence": "asset-register"
+   },
+   {
+    "from": "sys:legacy-gateway-sessions",
+    "to": "asset:lab://src/legacy_gateway.js",
+    "type": "protects",
+    "evidence": "asset-register"
+   },
+   {
+    "from": "sys:legacy-gateway-sessions",
+    "to": "asset:lab://src/legacy_gateway.js#2",
+    "type": "protects",
+    "evidence": "asset-register"
+   },
+   {
+    "from": "sys:legacy-mobile-sessions",
+    "to": "asset:lab://tokens/legacy_hs256.json",
+    "type": "protects",
+    "evidence": "asset-register"
+   },
+   {
+    "from": "sys:payment-service-key-material",
+    "to": "asset:lab://src/payments_service.py",
+    "type": "protects",
+    "evidence": "asset-register"
+   },
+   {
+    "from": "sys:portal-session-tokens",
+    "to": "asset:lab://tokens/session_rs256.json",
+    "type": "protects",
+    "evidence": "asset-register"
+   },
+   {
+    "from": "sys:pqc-pilot-channel",
+    "to": "asset:lab://src/pqc_pilot.go",
+    "type": "protects",
+    "evidence": "asset-register"
+   }
+  ]
+ },
+ "chains": [
+  {
+   "system": "sys:legacy-cardholder-data-flows",
+   "trigger": "quantum-deprecation",
+   "deadline": 2030,
+   "path": [
+    "sys:legacy-cardholder-data-flows",
+    "asset:lab://certs/legacy_payment_rsa1024.pem",
+    "algo:rsa-1024"
+   ],
+   "score": 132,
+   "reasons": [
+    "quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2035 (NIST IR 8547)",
+    "key size 1024 below the accepted minimum (2048) for rsa",
+    "protected data must stay confidential past 2036 — harvest-now-decrypt-later exposure",
+    "confidentiality horizon (2036) exceeds the mechanism's disallowance date",
+    "replacement complexity tier 3/3 — longer work starts earlier"
+   ],
+   "paths_count": 2
+  },
+  {
+   "system": "sys:customer-portal-sessions",
+   "trigger": "quantum-deprecation",
+   "deadline": 2030,
+   "path": [
+    "sys:customer-portal-sessions",
+    "asset:lab://certs/portal_rsa2048.pem",
+    "asset:lab://certs/ca_root_rsa3072.pem",
+    "algo:rsa-3072"
+   ],
+   "score": 107,
+   "reasons": [
+    "quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2035 (NIST IR 8547)",
+    "protected data must stay confidential past 2036 — harvest-now-decrypt-later exposure",
+    "confidentiality horizon (2036) exceeds the mechanism's disallowance date",
+    "replacement complexity tier 3/3 — longer work starts earlier"
+   ],
+   "paths_count": 2
+  },
+  {
+   "system": "sys:lab-root-of-trust",
+   "trigger": "quantum-deprecation",
+   "deadline": 2030,
+   "path": [
+    "sys:lab-root-of-trust",
+    "asset:lab://certs/ca_root_rsa3072.pem",
+    "algo:rsa-3072"
+   ],
+   "score": 107,
+   "reasons": [
+    "quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2035 (NIST IR 8547)",
+    "protected data must stay confidential past 2036 — harvest-now-decrypt-later exposure",
+    "confidentiality horizon (2036) exceeds the mechanism's disallowance date",
+    "replacement complexity tier 3/3 — longer work starts earlier"
+   ],
+   "paths_count": 2
+  },
+  {
+   "system": "sys:legacy-cardholder-data-flows",
+   "trigger": "quantum-deprecation",
+   "deadline": 2030,
+   "path": [
+    "sys:legacy-cardholder-data-flows",
+    "asset:lab://certs/legacy_payment_rsa1024.pem",
+    "asset:lab://certs/ca_root_rsa3072.pem",
+    "algo:rsa-3072"
+   ],
+   "score": 107,
+   "reasons": [
+    "quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2035 (NIST IR 8547)",
+    "protected data must stay confidential past 2036 — harvest-now-decrypt-later exposure",
+    "confidentiality horizon (2036) exceeds the mechanism's disallowance date",
+    "replacement complexity tier 3/3 — longer work starts earlier"
+   ],
+   "paths_count": 2
+  },
+  {
+   "system": "sys:payment-service-key-material",
+   "trigger": "quantum-deprecation",
+   "deadline": 2030,
+   "path": [
+    "sys:payment-service-key-material",
+    "asset:lab://src/payments_service.py",
+    "algo:rsa-null"
+   ],
+   "score": 103,
+   "reasons": [
+    "quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2035 (NIST IR 8547)",
+    "protected data must stay confidential past 2036 — harvest-now-decrypt-later exposure",
+    "confidentiality horizon (2036) exceeds the mechanism's disallowance date",
+    "replacement complexity tier 2/3 — longer work starts earlier"
+   ],
+   "paths_count": 1
+  },
+  {
+   "system": "sys:legacy-gateway-sessions",
+   "trigger": "quantum-deprecation",
+   "deadline": 2030,
+   "path": [
+    "sys:legacy-gateway-sessions",
+    "asset:lab://src/legacy_gateway.js",
+    "algo:rsa-null"
+   ],
+   "score": 96,
+   "reasons": [
+    "quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2035 (NIST IR 8547)",
+    "protected data must stay confidential past 2033 — harvest-now-decrypt-later exposure",
+    "confidentiality horizon (2033) exceeds the mechanism's disallowance date",
+    "replacement complexity tier 3/3 — longer work starts earlier"
+   ],
+   "paths_count": 1
+  },
+  {
+   "system": "sys:customer-portal-sessions",
+   "trigger": "quantum-deprecation",
+   "deadline": 2030,
+   "path": [
+    "sys:customer-portal-sessions",
+    "asset:lab://certs/portal_rsa2048.pem",
+    "algo:rsa-2048"
+   ],
+   "score": 86,
+   "reasons": [
+    "quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2035 (NIST IR 8547)",
+    "protected data must stay confidential past 2032 — harvest-now-decrypt-later exposure",
+    "confidentiality horizon (2032) exceeds the mechanism's disallowance date",
+    "replacement complexity tier 2/3 — longer work starts earlier"
+   ],
+   "paths_count": 2
+  },
+  {
+   "system": "sys:portal-session-tokens",
+   "trigger": "quantum-deprecation",
+   "deadline": 2030,
+   "path": [
+    "sys:portal-session-tokens",
+    "asset:lab://tokens/session_rs256.json",
+    "algo:rsa-null"
+   ],
+   "score": 86,
+   "reasons": [
+    "quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2035 (NIST IR 8547)",
+    "protected data must stay confidential past 2031 — harvest-now-decrypt-later exposure",
+    "confidentiality horizon (2031) exceeds the mechanism's disallowance date",
+    "replacement complexity tier 2/3 — longer work starts earlier"
+   ],
+   "paths_count": 1
+  },
+  {
+   "system": "sys:internal-api-authentication",
+   "trigger": "quantum-deprecation",
+   "deadline": 2030,
+   "path": [
+    "sys:internal-api-authentication",
+    "asset:lab://certs/api_ecdsa_p256.pem",
+    "asset:lab://certs/api_ecdsa_p256.key",
+    "algo:ec-256"
+   ],
+   "score": 81,
+   "reasons": [
+    "quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2035 (NIST IR 8547)",
+    "protected data must stay confidential past 2030 — harvest-now-decrypt-later exposure",
+    "replacement complexity tier 2/3 — longer work starts earlier"
+   ],
+   "paths_count": 2
   }
  ]
 }

@@ -17,9 +17,9 @@ or weaken any cryptographic mechanism. See the
 | Route | Content |
 |---|---|
 | `/` | Product overview — what CryptoMap does, the published timeline, honest status |
-| `/demo` | **The lab demo dashboard** — exposure KPIs, algorithm families, the justified priority queue, the live context tuner, dependency register, exports |
-| `/methodology` | The risk engine documented: fixed weights, knowledge base, NIST IR 8547 timeline, determinism |
-| `/api/lab/<file>` | The engine-generated dataset over HTTP (inventory / report / CBOM / register, allow-listed) |
+| `/demo` | **The lab demo dashboard** — exposure KPIs, algorithm families, the justified priority queue, the system-level dependency graph (map + deprecation chains), the live context tuner, dependency register, exports |
+| `/methodology` | The risk engine documented: fixed weights, knowledge base, NIST IR 8547 timeline, the evidence-based dependency-graph model, determinism |
+| `/api/lab/<file>` | The engine-generated dataset over HTTP (inventory / report / CBOM / register / graph, allow-listed) |
 
 Key implementation pieces:
 
@@ -69,8 +69,19 @@ is a pure front-end over the committed dataset plus one read-only API route.
 ./scripts/refresh_demo.sh   # ../harch-crypto-engine -> data/lab + parity test
 ```
 
+`data/lab/graph.json` is provisional until the engine emits the dependency
+graph: regenerate it from the committed dataset with
+`python3 scripts/gen_provisional_graph.py` (see data/lab/PROVENANCE.md).
+
 ## Changelog
 
+- **0.2.0 (2026-12-03)** — system-level dependency graph: KPI band,
+  hand-rolled layered SVG map (systems → assets → algorithms, evidence-
+  colored edges, acid-highlighted quantum-vulnerable algorithms),
+  deprecation chains grouped by system with expandable justifications,
+  graph.json dataset + API + export, methodology section on the graph model.
+  The graph dataset is provisional (derived offline from the committed
+  inventory/register/report) until the engine exports it.
 - **0.1.0 (2026-12-03)** — first release. Landing page, lab demo dashboard
   (KPIs, family donut, kind bars, priority queue with per-item
   justifications, live context tuner, dependency register, JSON/Markdown/CBOM

@@ -12,6 +12,7 @@ import path from "path";
  *   GET /api/lab/report.md
  *   GET /api/lab/cbom.json
  *   GET /api/lab/register.json
+ *   GET /api/lab/graph.json
  */
 const ALLOWED = new Set([
   "inventory.json",
@@ -19,6 +20,7 @@ const ALLOWED = new Set([
   "report.md",
   "cbom.json",
   "register.json",
+  "graph.json",
 ]);
 
 const TYPES: Record<string, string> = {

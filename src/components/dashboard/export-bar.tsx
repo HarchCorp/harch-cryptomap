@@ -1,9 +1,9 @@
 "use client";
 
-import { Download, FileJson, FileText, Package } from "lucide-react";
+import { Download, FileJson, FileText, Network, Package } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { QueueItem, summarize } from "@/lib/risk";
-import { renderMarkdown, cbom } from "@/lib/data";
+import { renderMarkdown, cbom, graphDataset } from "@/lib/data";
 
 /** Client-side export of the CURRENT (possibly re-tuned) state — what you
  * see is what downloads. Blob download, no server round-trip. */
@@ -56,6 +56,10 @@ export function ExportBar({
     download(`harch-cryptomap-cbom-${stamp}.json`, JSON.stringify(cbom, null, 1), "application/json");
   };
 
+  const exportGraph = () => {
+    download(`harch-cryptomap-graph-${stamp}.json`, JSON.stringify(graphDataset, null, 1), "application/json");
+  };
+
   return (
     <div className="flex flex-wrap items-center gap-3">
       <Button size="sm" className="font-medium" onClick={exportJson}>
@@ -66,6 +70,9 @@ export function ExportBar({
       </Button>
       <Button size="sm" variant="outline" className="border-border" onClick={exportCbom}>
         <Package className="size-4" aria-hidden="true" /> CBOM
+      </Button>
+      <Button size="sm" variant="outline" className="border-border" onClick={exportGraph}>
+        <Network className="size-4" aria-hidden="true" /> Graph JSON
       </Button>
       <p className="ml-auto hidden items-center gap-1.5 font-mono text-[11px] text-muted-foreground sm:flex">
         <Download className="size-3" aria-hidden="true" />

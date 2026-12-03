@@ -10,7 +10,9 @@ import inventoryJson from "@/../data/lab/inventory.json";
 import reportJson from "@/../data/lab/report.json";
 import registerJson from "@/../data/lab/register.json";
 import cbomJson from "@/../data/lab/cbom.json";
+import graphJson from "@/../data/lab/graph.json";
 import { CryptoAsset, AssetContext, QueueItem } from "./risk";
+import { DependencyGraph, parseGraph } from "./graph";
 
 export interface Inventory {
   engine: string;
@@ -58,6 +60,16 @@ export const inventory = inventoryJson as Inventory;
 export const engineReport = reportJson as EngineReport;
 export const assetRegister = registerJson as Record<string, AssetContext>;
 export const cbom = cbomJson as Cbom;
+
+/** The system-level dependency graph. PROVISIONAL until engine integration —
+ * currently derived offline from the dataset above by
+ * scripts/gen_provisional_graph.py (see data/lab/PROVENANCE.md); refresh_demo.sh
+ * will replace it with the engine's own export. parseGraph validates the
+ * frozen contract ("harch-crypto-dependency-graph/1.0"). */
+export const dependencyGraph: DependencyGraph = parseGraph(graphJson);
+
+/** Raw committed graph document, exported verbatim for the graph.json export. */
+export const graphDataset: unknown = graphJson;
 
 /** The engine-generated priority queue (reference view, Python-computed). */
 export function engineQueue(): QueueItem[] {

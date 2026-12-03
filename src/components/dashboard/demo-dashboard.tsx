@@ -7,6 +7,7 @@ import { inventory, assetRegister, ENGINE_VERSION, GENERATED_AT } from "@/lib/da
 import { KpiBand } from "./kpi-band";
 import { FamilyDonut, KindBars } from "./charts";
 import { PriorityTable } from "./priority-table";
+import { DependencyGraph } from "./dependency-graph";
 import { ContextTuner } from "./context-tuner";
 import { DependencyTable } from "./dependency-table";
 import { ExportBar } from "./export-bar";
@@ -82,6 +83,25 @@ export function DemoDashboard() {
           </h2>
         </div>
         <PriorityTable queue={queue} />
+      </section>
+
+      {/* dependency graph — re-anchors the ranked assets to the business
+          systems they protect, before the (still static-graph) context tuner */}
+      <section aria-labelledby="graph-heading">
+        <div className="mb-5">
+          <p className="eyebrow">Dependency graph</p>
+          <h2 id="graph-heading" className="mt-3 text-2xl font-semibold tracking-tight text-foreground">
+            The same exposure, system to algorithm.
+          </h2>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
+            The queue ranks assets; the graph re-anchors them to the business
+            systems they protect. Every edge carries collector evidence —
+            nothing is inferred — and every chain is the business impact of
+            the 2030 quantum deprecation: one system, one quantum-vulnerable
+            mechanism, and the dependency paths between them.
+          </p>
+        </div>
+        <DependencyGraph />
       </section>
 
       {/* context tuner */}

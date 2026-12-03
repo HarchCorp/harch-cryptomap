@@ -24,6 +24,20 @@ This dataset is **generated** — do not edit by hand.
 | `cbom.json` | CBOM-flavoured export |
 | `register.json` | the lab asset register (context used for scoring) |
 | `report.md` | board-readable Markdown report |
+| `graph.json` | system-level dependency graph — **provisional**, see below |
+
+## graph.json — provisional (2026-12-03)
+
+`graph.json` is NOT engine output yet. It is derived offline from the files
+above by `scripts/gen_provisional_graph.py` (schema
+`harch-crypto-dependency-graph/1.0`): systems from the register, assets from
+the inventory, `key_match` edges only via the `<name>.pem` / `<name>.key`
+naming convention (evidence `provisional:key-file-naming`). `issued_by` and
+`serves` edges need collector evidence (SPKI hash, issuer DN) that does not
+exist offline — they are absent. It will be **replaced by the engine's own
+graph** when `lab/export_demo.py` emits it (`scripts/refresh_demo.sh` copies
+it like the other files); the application parses any subset of the contract
+and its tests make no provisional-specific assertions.
 
 Regenerate after any engine change:
 

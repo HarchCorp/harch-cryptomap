@@ -1,11 +1,20 @@
 {
  "schema": "harch-cryptomap-cbom/0",
- "generated_at": "2026-12-03T09:21:33.441785+00:00",
- "generator": "harch-crypto-engine 0.1.0 (defensive discovery)",
+ "generated_at": "2026-12-03T10:50:38.997685+00:00",
+ "generator": "harch-crypto-engine 0.2.0 (defensive discovery)",
  "meta": {
   "scope": "lab://"
  },
  "assets": [
+  {
+   "algorithm": "rsa",
+   "keySize": 3072,
+   "kind": "private-key",
+   "location": "lab://certs/ca_root_rsa3072.key",
+   "protocol": null,
+   "signature": null,
+   "expires": null
+  },
   {
    "algorithm": "rsaEncryption",
    "keySize": 2048,
@@ -13,7 +22,7 @@
    "location": "lab://certs/portal_rsa2048.pem",
    "protocol": null,
    "signature": "sha256WithRSAEncryption",
-   "expires": "2036-11-30T09:21:33+00:00"
+   "expires": "2036-11-30T10:50:38+00:00"
   },
   {
    "algorithm": "rsaEncryption",
@@ -22,7 +31,7 @@
    "location": "lab://certs/legacy_payment_rsa1024.pem",
    "protocol": null,
    "signature": "sha256WithRSAEncryption",
-   "expires": "2036-11-30T09:21:33+00:00"
+   "expires": "2036-11-30T10:50:38+00:00"
   },
   {
    "algorithm": "rsa",
@@ -52,13 +61,22 @@
    "expires": null
   },
   {
+   "algorithm": "rsaEncryption",
+   "keySize": 3072,
+   "kind": "certificate",
+   "location": "lab://certs/ca_root_rsa3072.pem",
+   "protocol": null,
+   "signature": "sha256WithRSAEncryption",
+   "expires": "2036-11-30T10:50:38+00:00"
+  },
+  {
    "algorithm": "id-ecPublicKey",
    "keySize": 256,
    "kind": "certificate",
    "location": "lab://certs/api_ecdsa_p256.pem",
    "protocol": null,
    "signature": "ecdsa-with-SHA256",
-   "expires": "2036-11-30T09:21:33+00:00"
+   "expires": "2036-11-30T10:50:38+00:00"
   },
   {
    "algorithm": "ES256",
@@ -122,6 +140,15 @@
    "protocol": null,
    "signature": null,
    "expires": null
+  },
+  {
+   "algorithm": "rsaEncryption",
+   "keySize": 2048,
+   "kind": "tls-endpoint",
+   "location": "127.0.0.1:18443",
+   "protocol": "TLSv1.3",
+   "signature": "sha256WithRSAEncryption",
+   "expires": "2036-11-30T10:50:38+00:00"
   }
  ]
 }

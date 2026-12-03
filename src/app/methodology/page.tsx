@@ -155,6 +155,72 @@ export default function MethodologyPage() {
         </div>
       </section>
 
+      {/* dependency graph */}
+      <section aria-labelledby="graph-heading">
+        <h2 id="graph-heading" className="text-2xl font-semibold tracking-tight text-foreground">
+          The dependency graph — evidence, not inference
+        </h2>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
+          Assets do not float free: certificates match keys, endpoints
+          present certificates, and business systems depend on all of them.
+          The engine maps this as a three-layer graph — systems, assets,
+          algorithms — where every edge is created only when a collector or
+          the client-validated register produced evidence for it. No
+          relationship is inferred, guessed or invented; the evidence string
+          travels with the edge.
+        </p>
+        <div className="mt-6 overflow-x-auto rounded-lg border border-border">
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="bg-band/60">
+                <th className="px-4 py-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">Edge</th>
+                <th className="px-4 py-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">Reads as</th>
+                <th className="px-4 py-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">Created only when</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border">
+              <tr>
+                <td className="px-4 py-3 font-mono text-xs font-bold text-primary">protects</td>
+                <td className="px-4 py-3 text-xs text-foreground">system → asset</td>
+                <td className="px-4 py-3 text-xs leading-5 text-muted-foreground">the asset register ties the mechanism to a business system (evidence: asset-register)</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-3 font-mono text-xs font-bold text-primary">key_match</td>
+                <td className="px-4 py-3 text-xs text-foreground">certificate → private key</td>
+                <td className="px-4 py-3 text-xs leading-5 text-muted-foreground">the SPKI SHA-256 fingerprints match (evidence: spki-sha256 prefix)</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-3 font-mono text-xs font-bold text-primary">issued_by</td>
+                <td className="px-4 py-3 text-xs text-foreground">leaf certificate → CA certificate</td>
+                <td className="px-4 py-3 text-xs leading-5 text-muted-foreground">the issuer DN matches a CA subject DN (evidence: issuer-dn-match)</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-3 font-mono text-xs font-bold text-primary">serves</td>
+                <td className="px-4 py-3 text-xs text-foreground">TLS endpoint → certificate</td>
+                <td className="px-4 py-3 text-xs leading-5 text-muted-foreground">the live endpoint presented that certificate&apos;s SPKI (evidence: spki-sha256 prefix)</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-3 font-mono text-xs font-bold text-primary">uses_algorithm</td>
+                <td className="px-4 py-3 text-xs text-foreground">asset → algorithm</td>
+                <td className="px-4 py-3 text-xs leading-5 text-muted-foreground">the inventory records the mechanism on the asset (evidence: inventory)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 max-w-2xl text-sm leading-6 text-muted-foreground">
+          Chains turn the graph into business impact: for every system that
+          can reach a quantum-vulnerable algorithm, one deprecation chain
+          records the trigger, the deadline (2030 deprecation / 2035
+          disallowance per NIST IR 8547), the shortest dependency path, how
+          many paths exist, and the score and reasons of the risk
+          engine&apos;s result for the terminal asset. In the current lab
+          demo the graph is provisional — derived offline from the committed
+          dataset, with key matches following the lab file-naming
+          convention; issuer and serving edges need live collection and
+          appear once the engine exports the graph itself.
+        </p>
+      </section>
+
       {/* determinism + defensive scope */}
       <section aria-labelledby="determinism-heading" className="mt-14 grid gap-5 md:grid-cols-2">
         <Card className="hairline border-border bg-card">
