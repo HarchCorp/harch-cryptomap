@@ -1,0 +1,50 @@
+{
+ "lab://certs/legacy_payment_rsa1024.pem": {
+  "protects": "legacy cardholder data flows",
+  "sensitivity": 5,
+  "horizon": 2036,
+  "complexity": 3
+ },
+ "lab://certs/portal_rsa2048.pem": {
+  "protects": "customer portal sessions",
+  "sensitivity": 3,
+  "horizon": 2032,
+  "complexity": 2
+ },
+ "lab://certs/api_ecdsa_p256.pem": {
+  "protects": "internal API authentication",
+  "sensitivity": 2,
+  "horizon": 2029,
+  "complexity": 1
+ },
+ "lab://tokens/session_rs256.json": {
+  "protects": "portal session tokens",
+  "sensitivity": 3,
+  "horizon": 2031,
+  "complexity": 2
+ },
+ "lab://tokens/legacy_hs256.json": {
+  "protects": "legacy mobile sessions",
+  "sensitivity": 2,
+  "horizon": 2028,
+  "complexity": 2
+ },
+ "lab://src/payments_service.py": {
+  "protects": "payment service key material",
+  "sensitivity": 5,
+  "horizon": 2036,
+  "complexity": 2
+ },
+ "lab://src/legacy_gateway.js": {
+  "protects": "legacy gateway sessions",
+  "sensitivity": 4,
+  "horizon": 2033,
+  "complexity": 3
+ },
+ "lab://src/pqc_pilot.go": {
+  "protects": "pqc pilot channel",
+  "sensitivity": 5,
+  "horizon": 2040,
+  "complexity": 1
+ }
+}

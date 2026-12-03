@@ -1,0 +1,111 @@
+{
+ "engine": "harch-crypto-engine/0.1.0",
+ "scope": "lab://",
+ "assets": [
+  {
+   "kind": "certificate",
+   "location": "lab://certs/portal_rsa2048.pem",
+   "algorithm": "rsaEncryption",
+   "key_size": 2048,
+   "signature": "sha256WithRSAEncryption",
+   "expires": "2036-11-30T09:21:33+00:00",
+   "subject": "CN=portal.lab.harch",
+   "source": "certfile"
+  },
+  {
+   "kind": "certificate",
+   "location": "lab://certs/legacy_payment_rsa1024.pem",
+   "algorithm": "rsaEncryption",
+   "key_size": 1024,
+   "signature": "sha256WithRSAEncryption",
+   "expires": "2036-11-30T09:21:33+00:00",
+   "subject": "CN=legacy-payment.lab.harch",
+   "source": "certfile"
+  },
+  {
+   "kind": "private-key",
+   "location": "lab://certs/legacy_payment_rsa1024.key",
+   "algorithm": "rsa",
+   "key_size": 1024,
+   "source": "certfile"
+  },
+  {
+   "kind": "private-key",
+   "location": "lab://certs/portal_rsa2048.key",
+   "algorithm": "rsa",
+   "key_size": 2048,
+   "source": "certfile"
+  },
+  {
+   "kind": "private-key",
+   "location": "lab://certs/api_ecdsa_p256.key",
+   "algorithm": "ec",
+   "key_size": 256,
+   "curve": "prime256v1",
+   "source": "certfile"
+  },
+  {
+   "kind": "certificate",
+   "location": "lab://certs/api_ecdsa_p256.pem",
+   "algorithm": "id-ecPublicKey",
+   "key_size": 256,
+   "signature": "ecdsa-with-SHA256",
+   "expires": "2036-11-30T09:21:33+00:00",
+   "subject": "CN=api.lab.harch",
+   "source": "certfile"
+  },
+  {
+   "kind": "jwk",
+   "location": "lab://tokens/keys_jwk.json",
+   "algorithm": "ES256",
+   "key_type": "EC",
+   "source": "jose"
+  },
+  {
+   "kind": "jwt",
+   "location": "lab://tokens/legacy_hs256.json",
+   "algorithm": "HS256",
+   "key_id": null,
+   "source": "jose"
+  },
+  {
+   "kind": "jwt",
+   "location": "lab://tokens/session_rs256.json",
+   "algorithm": "RS256",
+   "key_id": "lab-rsa-2048",
+   "source": "jose"
+  },
+  {
+   "kind": "source-reference",
+   "location": "lab://src/legacy_gateway.js",
+   "algorithm": "rsa",
+   "language": "javascript",
+   "occurrences": 1,
+   "source": "source"
+  },
+  {
+   "kind": "source-reference",
+   "location": "lab://src/legacy_gateway.js",
+   "algorithm": "sha1",
+   "language": "any",
+   "occurrences": 1,
+   "source": "source"
+  },
+  {
+   "kind": "source-reference",
+   "location": "lab://src/payments_service.py",
+   "algorithm": "rsa",
+   "language": "python",
+   "occurrences": 1,
+   "source": "source"
+  },
+  {
+   "kind": "source-reference",
+   "location": "lab://src/pqc_pilot.go",
+   "algorithm": "ml-kem",
+   "language": "any",
+   "occurrences": 1,
+   "source": "source"
+  }
+ ]
+}

@@ -1,0 +1,239 @@
+/**
+ * Harch CryptoMap — risk engine, TypeScript port.
+ *
+ * Exact port of `harch_crypto/risk.py` (HarchCorp/harch-crypto-engine v0.1.0).
+ * Same knowledge base, same fixed weights, same pure functions — same input,
+ * same output. Parity is enforced by `src/tests/risk-parity.test.ts` against
+ * the Python-generated dataset in `data/lab/report.json`.
+ *
+ * DEFENSIVE ONLY: it classifies published properties of algorithms; it never
+ * attempts to break, stress or weaken anything.
+ *
+ * Sources for the knowledge base (publications, not claims):
+ *  - NIST IR 8547 (final, 2026-10-27): quantum-vulnerable public-key algorithms
+ *    deprecated after 2030 at ANY key size; disallowed after 2035. SHA-1
+ *    disallowed after 2030 in FIPS-validated modules.
+ *  - FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA): the PQC
+ *    standards an estate migrates TO.
+ */
+
+export interface CryptoAsset {
+  kind: string;
+  location: string;
+  algorithm?: string | null;
+  key_size?: number | null;
+  signature?: string | null;
+  protocol?: string | null;
+  cipher?: string | null;
+  expires?: string | null;
+  subject?: string | null;
+  curve?: string | null;
+  error?: string | null;
+  key_id?: string | null;
+  key_type?: string | null;
+  language?: string | null;
+  occurrences?: number | null;
+  source?: string | null;
+  [k: string]: unknown;
+}
+
+export interface AssetContext {
+  protects?: string;
+  /** 1-5 */
+  sensitivity?: number;
+  /** confidentiality horizon, year */
+  horizon?: number;
+  /** 1-3 */
+  complexity?: number;
+}
+
+export interface KBEntry {
+  family: string;
+  qv: boolean;
+  min_ok: number;
+  nist: string;
+}
+
+export type NistStatus =
+  | "ok"
+  | "deprecated_2030"
+  | "disallowed_2030"
+  | "disallowed_2035"
+  | "broken"
+  | "pqc_standard";
+
+/** Knowledge base — published properties only. */
+export const KB: Record<string, KBEntry> = {
+  rsaEncryption: { family: "rsa", qv: true, min_ok: 2048, nist: "deprecated_2030" },
+  rsa: { family: "rsa", qv: true, min_ok: 2048, nist: "deprecated_2030" },
+  "id-ecPublicKey": { family: "ec", qv: true, min_ok: 256, nist: "deprecated_2030" },
+  ec: { family: "ec", qv: true, min_ok: 256, nist: "deprecated_2030" },
+  "ecdsa-with-sha256": { family: "ec", qv: true, min_ok: 256, nist: "deprecated_2030" },
+  ed25519: { family: "ed25519", qv: true, min_ok: 256, nist: "deprecated_2030" },
+  "ssh-ed25519": { family: "ed25519", qv: true, min_ok: 256, nist: "deprecated_2030" },
+  "ssh-rsa": { family: "rsa", qv: true, min_ok: 2048, nist: "deprecated_2030" },
+  dh: { family: "dh", qv: true, min_ok: 2048, nist: "deprecated_2030" },
+  rs256: { family: "rsa", qv: true, min_ok: 2048, nist: "deprecated_2030" },
+  es256: { family: "ec", qv: true, min_ok: 256, nist: "deprecated_2030" },
+  hs256: { family: "hmac", qv: false, min_ok: 256, nist: "ok" },
+  sha1: { family: "sha1", qv: false, min_ok: 0, nist: "disallowed_2030" },
+  sha256withrsaencryption: { family: "rsa", qv: true, min_ok: 2048, nist: "deprecated_2030" },
+  sha1withrsaencryption: { family: "rsa", qv: true, min_ok: 2048, nist: "deprecated_2030" },
+  sha2: { family: "sha2", qv: false, min_ok: 0, nist: "ok" },
+  "sha-256": { family: "sha2", qv: false, min_ok: 0, nist: "ok" },
+  aes: { family: "aes", qv: false, min_ok: 128, nist: "ok" },
+  "3des": { family: "3des", qv: false, min_ok: 0, nist: "broken" },
+  "ml-kem": { family: "ml-kem", qv: false, min_ok: 0, nist: "pqc_standard" },
+  "ml-dsa": { family: "ml-dsa", qv: false, min_ok: 0, nist: "pqc_standard" },
+  "slh-dsa": { family: "slh-dsa", qv: false, min_ok: 0, nist: "pqc_standard" },
+};
+
+export const NIST_DATES: Record<string, number | null> = {
+  ok: 2035,
+  deprecated_2030: 2030,
+  disallowed_2030: 2030,
+  disallowed_2035: 2035,
+  broken: 2026,
+  pqc_standard: null,
+};
+
+/** Scoring weights — fixed, documented, reproducible. */
+export const W = {
+  QUANTUM: 40,
+  WEAK_KEY: 25,
+  BROKEN: 40,
+  SHA1: 30,
+  SENSITIVITY: 6,
+  HNDL: 15,
+  HNDL_2035: 5,
+  COMPLEXITY: 4,
+  PQC: 0,
+} as const;
+
+/** Minimal asset shape needed for classification. */
+export interface ClassifiableAsset {
+  algorithm?: string | null;
+  signature?: string | null;
+}
+
+/** Map an inventory asset onto the knowledge base. */
+export function classify(asset: ClassifiableAsset): { entry: KBEntry | null; algoKey: string } {
+  const algo = (asset.algorithm ?? "").toLowerCase();
+  const sig = (asset.signature ?? "").toLowerCase();
+  for (const key of [algo, sig, algo.replace(/ /g, "")]) {
+    if (key in KB) return { entry: KB[key], algoKey: key };
+  }
+  for (const prefix of ["rsa", "ec", "ed25519", "dilithium", "ml-", "sha1", "sha-1"]) {
+    if (algo.startsWith(prefix)) {
+      const fam = prefix === "dilithium" ? "ml-dsa" : prefix === "sha-1" ? "sha1" : prefix;
+      const entry = KB[fam] ?? { family: algo, qv: false, min_ok: 0, nist: "unknown" };
+      return { entry, algoKey: fam };
+    }
+  }
+  return { entry: null, algoKey: algo };
+}
+
+export interface ScoreResult {
+  score: number;
+  deadline: number | null;
+  reasons: string[];
+}
+
+/** Score one asset. Pure function, no side effects. */
+export function score(asset: CryptoAsset, ctx: AssetContext): ScoreResult {
+  const { entry } = classify(asset);
+  const reasons: string[] = [];
+  if (!entry) {
+    return { score: 0, deadline: null, reasons: ["unknown algorithm — manual review"] };
+  }
+  if (entry.nist === "pqc_standard") {
+    return { score: W.PQC, deadline: null, reasons: ["post-quantum standard (FIPS 203/204/205) — no migration needed"] };
+  }
+
+  let s = 0;
+  const deadline = NIST_DATES[entry.nist] ?? null;
+
+  if (entry.qv) {
+    s += W.QUANTUM;
+    reasons.push(
+      "quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2035 (NIST IR 8547)"
+    );
+  }
+  if (entry.nist === "broken") {
+    s += W.BROKEN;
+    reasons.push("classically broken mechanism — replace immediately");
+  }
+  if (entry.family === "sha1" || entry.nist === "disallowed_2030") {
+    s += W.SHA1;
+    reasons.push("SHA-1 in the signature path — disallowed after 2030 (NIST IR 8547)");
+  }
+  const bits = asset.key_size ?? 0;
+  if (entry.min_ok && bits && bits < entry.min_ok) {
+    s += W.WEAK_KEY;
+    reasons.push(
+      `key size ${bits} below the accepted minimum (${entry.min_ok}) for ${entry.family}`
+    );
+  }
+
+  const sens = Math.min(5, Math.max(1, Math.trunc(ctx.sensitivity ?? 3)));
+  s += W.SENSITIVITY * sens;
+  const horizon = Math.trunc(ctx.horizon ?? 2030);
+  if (horizon >= 2030) {
+    s += W.HNDL;
+    reasons.push(
+      `protected data must stay confidential past ${horizon} — harvest-now-decrypt-later exposure`
+    );
+    if (horizon >= 2035) s += W.HNDL_2035;
+  }
+  if (deadline && horizon > deadline) {
+    s += W.HNDL_2035;
+    reasons.push(
+      `confidentiality horizon (${horizon}) exceeds the mechanism's disallowance date`
+    );
+  }
+  const comp = Math.min(3, Math.max(1, Math.trunc(ctx.complexity ?? 2)));
+  s += W.COMPLEXITY * comp;
+  reasons.push(`replacement complexity tier ${comp}/3 — longer work starts earlier`);
+
+  return { score: s, deadline, reasons };
+}
+
+export interface QueueItem {
+  rank: number;
+  asset: CryptoAsset;
+  ctx: AssetContext;
+  score: number;
+  deadline: number | null;
+  reasons: string[];
+}
+
+/** register: location (or asset id) -> context. Returns the ordered queue. */
+export function prioritize(assets: CryptoAsset[], register: Record<string, AssetContext>): QueueItem[] {
+  const out = assets.map((a) => {
+    const ctx = register[a.location] ?? register[String((a as { id?: string }).id ?? "")] ?? {};
+    const r = score(a, ctx);
+    return { rank: 0, asset: a, ctx, ...r };
+  });
+  out.sort((x, y) => y.score - x.score);
+  out.forEach((item, i) => {
+    item.rank = i + 1;
+  });
+  return out;
+}
+
+export interface ExposureSummary {
+  total: number;
+  quantumVulnerable: number;
+  weakKeys: number;
+  alreadyPqc: number;
+}
+
+export function summarize(queue: QueueItem[]): ExposureSummary {
+  const has = (x: QueueItem, needle: string) => x.reasons.some((r) => r.includes(needle));
+  return {
+    total: queue.length,
+    quantumVulnerable: queue.filter((x) => has(x, "quantum-vulnerable")).length,
+    weakKeys: queue.filter((x) => has(x, "below the accepted minimum")).length,
+    alreadyPqc: queue.filter((x) => has(x, "post-quantum standard")).length,
+  };
+}
