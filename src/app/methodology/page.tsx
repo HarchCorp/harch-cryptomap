@@ -213,11 +213,10 @@ export default function MethodologyPage() {
           records the trigger, the deadline (2030 deprecation / 2035
           disallowance per NIST IR 8547), the shortest dependency path, how
           many paths exist, and the score and reasons of the risk
-          engine&apos;s result for the terminal asset. In the current lab
-          demo the graph is provisional — derived offline from the committed
-          dataset, with key matches following the lab file-naming
-          convention; issuer and serving edges need live collection and
-          appear once the engine exports the graph itself.
+          engine&apos;s result for the terminal asset. Since engine v0.2.0
+          the graph is emitted by the engine itself from live collector
+          evidence — SPKI hashes for key matches and serving, issuer DN
+          matches for issuing; nothing is inferred offline.
         </p>
       </section>
 
@@ -230,10 +229,11 @@ export default function MethodologyPage() {
             </h3>
             <p className="mt-3 text-sm leading-6 text-muted-foreground">
               The score is a pure function of (asset, context). Two runs over
-              the same inventory produce the same queue — asserted in the lab
-              selftest (18/18) and the unit suite, and enforced between the
-              Python engine and this application&apos;s TypeScript port by a
-              parity test against the committed dataset.
+              the same inventory produce the same queue — asserted in the
+              application&apos;s test suite (parity, determinism and scoring
+              vectors), and enforced between the Python engine and this
+              application&apos;s TypeScript port by a parity test against
+              the committed dataset.
             </p>
           </CardContent>
         </Card>

@@ -69,9 +69,10 @@ is a pure front-end over the committed dataset plus one read-only API route.
 ./scripts/refresh_demo.sh   # ../harch-crypto-engine -> data/lab + parity test
 ```
 
-`data/lab/graph.json` is provisional until the engine emits the dependency
-graph: regenerate it from the committed dataset with
-`python3 scripts/gen_provisional_graph.py` (see data/lab/PROVENANCE.md).
+`data/lab/graph.json` is emitted by the engine itself since v0.2.0 (see
+`data/lab/PROVENANCE.md`). `scripts/gen_provisional_graph.py` remains as an
+offline fallback that derives a reduced graph from the committed dataset when
+no engine checkout is at hand.
 
 ## Changelog
 
@@ -80,8 +81,8 @@ graph: regenerate it from the committed dataset with
   colored edges, acid-highlighted quantum-vulnerable algorithms),
   deprecation chains grouped by system with expandable justifications,
   graph.json dataset + API + export, methodology section on the graph model.
-  The graph dataset is provisional (derived offline from the committed
-  inventory/register/report) until the engine exports it.
+  The graph dataset is engine-emitted since v0.2.0 (34 nodes, 33 edges,
+  9 chains, collector-grade edge evidence).
 - **0.1.0 (2026-12-03)** — first release. Landing page, lab demo dashboard
   (KPIs, family donut, kind bars, priority queue with per-item
   justifications, live context tuner, dependency register, JSON/Markdown/CBOM

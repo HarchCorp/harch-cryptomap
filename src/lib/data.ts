@@ -61,11 +61,11 @@ export const engineReport = reportJson as EngineReport;
 export const assetRegister = registerJson as Record<string, AssetContext>;
 export const cbom = cbomJson as Cbom;
 
-/** The system-level dependency graph. PROVISIONAL until engine integration —
- * currently derived offline from the dataset above by
- * scripts/gen_provisional_graph.py (see data/lab/PROVENANCE.md); refresh_demo.sh
- * will replace it with the engine's own export. parseGraph validates the
- * frozen contract ("harch-crypto-dependency-graph/1.0"). */
+/** The system-level dependency graph, emitted by the engine since v0.2.0
+ * (see data/lab/PROVENANCE.md; scripts/gen_provisional_graph.py remains as an
+ * offline fallback that derives a reduced graph from the dataset above).
+ * parseGraph validates the frozen contract
+ * ("harch-crypto-dependency-graph/1.0"). */
 export const dependencyGraph: DependencyGraph = parseGraph(graphJson);
 
 /** Raw committed graph document, exported verbatim for the graph.json export. */

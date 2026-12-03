@@ -3,10 +3,10 @@
 This dataset is **generated** — do not edit by hand.
 
 - Generator: `lab/export_demo.py` in
-  [HarchCorp/harch-crypto-engine](https://github.com/HarchCorp/harch-crypto-engine) (v0.1.0)
-- Command: `python3 lab/export_demo.py` → copies the four JSON files and the
+  [HarchCorp/harch-crypto-engine](https://github.com/HarchCorp/harch-crypto-engine) (v0.2.0)
+- Command: `python3 lab/export_demo.py` → copies the JSON files and the
   Markdown report here (`scripts/refresh_demo.sh` does it in one step)
-- Content: laboratory fixtures ONLY — certificates (RSA-1024, RSA-2048,
+- Content: laboratory fixtures ONLY — certificates (RSA-1024/2048/3072,
   ECDSA P-256), JOSE artefacts (RS256/HS256 JWT, EC JWK), source files with
   deliberate cryptographic references, and one ephemeral local TLS endpoint.
   No third-party system, no real data.
@@ -19,25 +19,32 @@ This dataset is **generated** — do not edit by hand.
 
 | File | Content |
 |---|---|
-| `inventory.json` | normalized inventory (13 assets, 5 collectors) |
+| `inventory.json` | normalized inventory (16 assets; collectors: certfile, jose, source, tls — the SSH collector emits no asset in this dataset) |
 | `report.json` | prioritized queue + reasons + exposure summary (reference) |
 | `cbom.json` | CBOM-flavoured export |
 | `register.json` | the lab asset register (context used for scoring) |
 | `report.md` | board-readable Markdown report |
-| `graph.json` | system-level dependency graph — **provisional**, see below |
+| `graph.json` | system-level dependency graph — engine-emitted since v0.2.0, see below |
 
-## graph.json — provisional (2026-12-03)
+## graph.json — engine output since v0.2.0
 
-`graph.json` is NOT engine output yet. It is derived offline from the files
-above by `scripts/gen_provisional_graph.py` (schema
-`harch-crypto-dependency-graph/1.0`): systems from the register, assets from
-the inventory, `key_match` edges only via the `<name>.pem` / `<name>.key`
-naming convention (evidence `provisional:key-file-naming`). `issued_by` and
-`serves` edges need collector evidence (SPKI hash, issuer DN) that does not
-exist offline — they are absent. It will be **replaced by the engine's own
-graph** when `lab/export_demo.py` emits it (`scripts/refresh_demo.sh` copies
-it like the other files); the application parses any subset of the contract
-and its tests make no provisional-specific assertions.
+`graph.json` is **emitted by the engine itself** since
+`harch-crypto-engine/0.2.0` (`lab/export_demo.py`, schema
+`harch-crypto-dependency-graph/1.0`; `engine` field inside the file says so):
+34 nodes (9 systems, 16 asset nodes, 9 algorithms), 33 edges and 9
+deprecation chains, with collector-grade evidence on every edge
+(`asset-register`, `inventory`, `spki-sha256:…`, `issuer-dn-match`).
+`scripts/refresh_demo.sh` copies it like the other dataset files.
+
+- Asset node kinds follow the engine's inventory kinds; source-code assets are
+  emitted with the kind `source-reference`, which the application normalizes
+  to the contract kind `source` on parse (`ASSET_KIND_ALIASES` in
+  `src/lib/graph.ts`).
+- `scripts/gen_provisional_graph.py` is retained only as an **offline
+  fallback** for regenerating a reduced graph without the engine at hand (no
+  `issued_by`/`serves` edges, `key_match` only via the lab file-naming
+  convention, evidence strings prefixed `provisional:`). It is not part of the
+  normal engine → dataset flow any more.
 
 Regenerate after any engine change:
 
