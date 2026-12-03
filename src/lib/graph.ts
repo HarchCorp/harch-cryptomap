@@ -3,9 +3,9 @@
  *
  * Types, parser and pure utilities over the engine's dependency-graph export
  * (schema `harch-crypto-dependency-graph/1.0`, emitted by
- * harch-crypto-engine `lab/export_demo.py`). The committed
- * `data/lab/graph.json` is PROVISIONAL until engine integration — derived
- * offline by `scripts/gen_provisional_graph.py` (see data/lab/PROVENANCE.md).
+ * harch-crypto-engine `lab/export_demo.py` since v0.2.0 — see
+ * data/lab/PROVENANCE.md; `scripts/gen_provisional_graph.py` remains as an
+ * offline fallback that derives a reduced graph without the engine).
  *
  * Field names follow the frozen JSON contract verbatim (snake_case), like the
  * other dataset views in `lib/data.ts`.
@@ -13,8 +13,9 @@
  * The parser is strict about structure (schema string, unique node ids, edge
  * endpoints must exist) and lenient about content: unknown node types, unknown
  * edge types and missing optional fields are tolerated so a newer engine can
- * add concepts without breaking this application. Direction convention:
- * "from" depends on "to".
+ * add concepts without breaking this application. Known kinds emitted under
+ * an alias (see ASSET_KIND_ALIASES) are normalized to the contract kind.
+ * Direction convention: "from" depends on "to".
  */
 
 export const GRAPH_SCHEMA = "harch-crypto-dependency-graph/1.0";
@@ -30,6 +31,15 @@ export const ASSET_KINDS = [
 ] as const;
 
 export type AssetKind = (typeof ASSET_KINDS)[number];
+
+/** Kind aliases the engine v0.2.0 export emits where the contract names
+ * "source" (it passes the raw inventory kind `source-reference` through).
+ * Both spellings are accepted and normalized to the contract kind, so the
+ * committed engine dataset and any contract-spelled variant both parse
+ * without data loss. */
+const ASSET_KIND_ALIASES: Partial<Record<string, AssetKind>> = {
+  "source-reference": "source",
+};
 
 /** The five edge types of the contract. */
 export const EDGE_TYPES = [
@@ -176,17 +186,23 @@ export function parseGraph(raw: unknown): DependencyGraph {
         key_size: asNumber(entry.key_size),
         quantum_vulnerable: entry.quantum_vulnerable === true,
       });
-    } else if (isAssetKind(type)) {
-      nodes.push({
-        id,
-        type,
-        label,
-        location: asString(entry.location) ?? "",
-        algorithm: asString(entry.algorithm),
-        key_size: asNumber(entry.key_size),
-      });
     } else {
-      dropped.add(id); // unknown node type — ignore gracefully
+      // contract kind, or a known alias of one (engine v0.2.0 passes the
+      // inventory kind `source-reference` through where the contract names
+      // "source") — anything else is a genuinely unknown node type
+      const kind = isAssetKind(type) ? type : ASSET_KIND_ALIASES[type];
+      if (kind) {
+        nodes.push({
+          id,
+          type: kind,
+          label,
+          location: asString(entry.location) ?? "",
+          algorithm: asString(entry.algorithm),
+          key_size: asNumber(entry.key_size),
+        });
+      } else {
+        dropped.add(id); // unknown node type — ignore gracefully
+      }
     }
   }
   const keptIds = new Set(nodes.map((n) => n.id));

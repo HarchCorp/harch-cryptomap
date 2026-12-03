@@ -2,9 +2,9 @@
  * Dependency-graph tests — parser strictness, forward compatibility and the
  * pure view functions, against hand-computed fixtures.
  *
- * The committed data/lab/graph.json is PROVISIONAL (scripts/gen_provisional_
- * graph.py) until the engine emits it; the smoke test therefore asserts
- * schema-level properties only, so the engine-generated replacement passes
+ * data/lab/graph.json is engine-emitted since v0.2.0 (scripts/gen_provisional_
+ * graph.py is only an offline fallback); the smoke test therefore asserts
+ * schema-level properties only, so any engine-generated replacement passes
  * unchanged.
  */
 import { describe, expect, it } from "vitest";
@@ -168,6 +168,27 @@ describe("parseGraph", () => {
     expect(parseGraph({ ...clone(FIXTURE), chains: undefined }).chains).toEqual([]);
   });
 
+  it("normalizes the engine's `source-reference` kind to the contract's `source`", () => {
+    // engine v0.2.0 passes the raw inventory kind through; the parser must
+    // keep the node (with its edges) instead of silently dropping it —
+    // dropping it loses real assets from the map.
+    const raw = clone(FIXTURE);
+    raw.nodes.push({
+      id: "asset:src", type: "source-reference", label: "svc.py",
+      location: "lab://src/svc.py", algorithm: "rsa", key_size: 2048,
+    });
+    raw.edges.push({ from: "sys:portal", to: "asset:src", type: "protects", evidence: "asset-register" });
+    raw.edges.push({ from: "asset:src", to: "algo:rsa-2048", type: "uses_algorithm", evidence: "inventory" });
+    const g = parseGraph(raw);
+    const src = g.nodes.find((n) => n.id === "asset:src");
+    expect(src?.type).toBe("source");
+    if (src?.type === "source") {
+      expect(src.location).toBe("lab://src/svc.py");
+      expect(src.algorithm).toBe("rsa");
+    }
+    expect(g.edges.some((e) => e.from === "asset:src" && e.type === "uses_algorithm")).toBe(true);
+  });
+
   it("drops malformed chain entries instead of throwing", () => {
     const raw = clone(FIXTURE);
     raw.chains.push({ system: "sys:portal", path: [] }); // empty path
@@ -271,5 +292,12 @@ describe("smoke — the committed lab graph parses (schema level only)", () => {
     for (const c of g.chains) {
       expect(c.path[0]).toBe(c.system);
     }
+    // the committed dataset must survive parsing WITHOUT data loss: the
+    // graceful-drop mechanism exists for hypothetical future concepts, not
+    // for kinds the current engine actually emits. If this fails after a
+    // dataset refresh, the parser dropped nodes the engine shipped — teach it
+    // the new kind instead of adjusting this assertion.
+    expect(g.nodes.length).toBe(raw.nodes.length);
+    expect(g.edges.length).toBe(raw.edges.length);
   });
 });
