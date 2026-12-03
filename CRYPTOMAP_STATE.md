@@ -1,0 +1,108 @@
+# CRYPTOMAP_STATE
+
+## Status
+
+Healthy and green — 35/35 tests, lint/typecheck/build clean, parser data-loss bug fixed and pushed (last updated 2026-12-04).
+
+## What the project is
+
+Harch CryptoMap (HarchCorp/harch-cryptomap) — the Cryptographic Intelligence **product
+application**: a Next.js 16 pure front-end + one read-only dataset API over the
+engine-generated laboratory dataset (`data/lab/*`). It embeds a TypeScript port of the
+Python risk engine (`src/lib/risk.ts`, parity-tested against `data/lab/report.json`),
+renders the migration queue, the system-level dependency graph (frozen contract
+`harch-crypto-dependency-graph/1.0`) and a live context tuner. Deployment target:
+`app.harchsecurity.tech` (Vercel). Bun-managed, vitest-tested, CI on GitHub Actions.
+
+## Architecture map
+
+| Path | Role |
+|---|---|
+| `src/app/page.tsx`, `demo/page.tsx`, `methodology/page.tsx` | landing / lab dashboard / methodology pages (App Router, all static) |
+| `src/app/api/lab/[file]/route.ts` | read-only dataset API, 6-file allow-list |
+| `src/lib/risk.ts` | TS port of the engine (`harch_crypto/risk.py`): KB, weights W, `classify`/`score`/`prioritize`/`summarize` |
+| `src/lib/graph.ts` | frozen-contract parser + pure views (`parseGraph`, `graphKpis`, `chainsBySystem`, `chainsByFamily`, `edgesByType`) |
+| `src/lib/data.ts` | typed dataset loading, `byFamily`/`byKind`, `renderMarkdown` |
+| `src/components/dashboard/*` | KPI band, charts, priority table, dependency graph (hand-rolled layered SVG), context tuner, register table, exports |
+| `src/tests/*.test.ts` | parity (3), graph parser/views (16), scoring vectors (16) |
+| `data/lab/*` | engine v0.2.0 dataset: inventory (16 assets), report (reference), cbom, register, graph, report.md, PROVENANCE.md |
+| `scripts/refresh_demo.sh`, `scripts/gen_provisional_graph.py` | engine → dataset refresh; offline graph fallback |
+| `.github/workflows/ci.yml` | bun: install → lint → typecheck → test → build |
+
+## What works
+
+- `bun run test` → 35/35 (was 18/18 before this session; +1 graph alias test, +1 no-drop
+  smoke assertion, +16 scoring vectors — counts folded into the same files).
+- `bun run lint`, `bun run typecheck`, `bun run build` all exit 0 (build output: 5 routes,
+  `/demo` statically prerendered).
+- TS/Python parity: every score, rank, deadline and reason list of `report.json`
+  reproduced item by item; exposure summary + determinism asserted.
+- Graph contract parsing: strict structure, lenient content, now loss-free on the
+  committed dataset (34/34 nodes, 33/33 edges after the alias fix).
+- Exports (JSON/Markdown/CBOM/graph) of the current, possibly re-tuned state; client-side only.
+
+## What is broken or incomplete
+
+- Nothing broken at HEAD. Open items are ranked under "Findings not yet fixed".
+
+## Work completed this session
+
+| SHA | Message |
+|---|---|
+| `36e6d55` | fix(graphe) : le parseur accepte le kind engine « source-reference » — 4 nœuds et 8 arêtes n'étaient plus perdus silencieusement |
+| `dab840c` | test(risque) : vecteurs de scoring calculés à la main pour les branches non couvertes |
+| `6005898` | docs(dataset) : PROVENANCE, README, méthodologie alignés sur le graphe émis par le moteur v0.2.0 |
+
+All three pushed to `origin/main`, GPG-signed (EDDSA key 68A0…60F2, verified `Good signature`).
+
+## Tests & verification
+
+Commands and observed results (bun 1.x present at `/usr/local/bin/bun`):
+
+- `bun install` → 436 packages, 3.9 s
+- `bun run test` → `Test Files 3 passed (3)`, `Tests 35 passed (35)`
+- `bun run lint` (eslint .) → exit 0
+- `bun run typecheck` (tsc --noEmit) → exit 0
+- `bun run build` → exit 0, `/demo` prerendered; verified in `.next/server/app/demo.html`
+  that the map now contains the `SOURCE REFERENCES` group and the source-file assets
+  (before the fix those 4 nodes were dropped before render).
+
+## Findings not yet fixed (ranked)
+
+1. **Composite PQC names classify as unknown.** `classify("ml-kem-768")` hits the `ml-`
+   prefix, `KB["ml-"]` misses, and the fallback entry gets `nist: "unknown"` — scored as
+   unknown (no PQC status, deadline null) instead of `pqc_standard`. Pinned as current
+   behavior in `src/tests/risk-scoring.test.ts` with a comment. Needs verification against
+   the Python engine (cross-repo); fix on both sides by adding composite names to the KB.
+2. **0px mobile overflow policy has no automated enforcement.** Mitigated by design
+   (SVG wrapped in `overflow-x-auto` + `min-w-[880px]`, truncated labels, `flex-wrap`
+   legends — `src/components/dashboard/dependency-graph.tsx:324`) and the VLM verdict, but
+   no DOM test exists. A Playwright assertion at 390 px viewport would make it CI-testable.
+3. **ChainDetail edge lookup can collide.** `edgeByKey` keys on `${from}>${to}` only
+   (`dependency-graph.tsx:634`); two edge types between the same node pair would collide
+   (last wins). No such pair in the current dataset.
+4. **KB dead key.** `KB["rsaEncryption"]` (mixed case) is unreachable — `classify`
+   lowercases input first; the `rsa` prefix resolves identically. Cosmetic; align with the
+   engine's KB when convenient.
+5. **SVG tooltips are hover-only.** Node/edge `<title>`s are not keyboard-reachable; the
+   chain list (real buttons, `aria-expanded`) carries the same information, so impact is low.
+
+## Blockers & access limitations
+
+- No `gh` CLI and no GitHub MCP tools in this environment — open issues/PRs for
+  HarchCorp/harch-cryptomap could not be inspected.
+- The engine repo (harch-crypto-engine) is out of this agent's scope, so the Python side
+  of finding #1 could not be checked directly.
+- No browser automation available here; overflow/a11y conclusions are from static analysis
+  and the prerendered HTML, not a live viewport.
+
+## Exact next steps (ranked)
+
+1. Verify `classify` behavior for composite PQC names ("ml-kem-768", "ml-dsa-65") against
+   `harch_crypto/risk.py`; add the names to both KBs or a shared prefix rule (finding #1).
+2. Add a Playwright-based 390 px overflow assertion for `/demo` to CI (finding #2).
+3. Key `edgeByKey` on `${from}>${to}>${type}` once the engine can emit multi-type pairs
+   (finding #3).
+4. Inspect open issues/PRs on GitHub once access is available (not possible this session).
+5. Vercel deployment for `app.harchsecurity.tech` remains pending (DNS + runbook live in
+   harch-crypto-docs — other repo's scope).
