@@ -2,7 +2,7 @@
 
 ## Status
 
-Healthy and green — 35/35 tests, lint/typecheck/build clean, parser data-loss bug fixed and pushed (last updated 2026-12-04).
+Healthy and green — 35/35 tests, lint/typecheck/build clean; **Chantier 35 (2026-12-04): conversion path added** — homepage section "From the lab to your estate" linking the demonstrated methodology to the purchasable fixed-fee assessment (harchsecurity.tech/en/pqc-assessment), plus footer ecosystem link. Last updated 2026-12-04.
 
 ## What the project is
 
