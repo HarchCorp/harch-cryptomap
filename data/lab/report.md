@@ -1,8 +1,8 @@
 # Cryptographic inventory and post-quantum exposure — lab report
 
-_harch-crypto-engine v0.2.0 — defensive discovery. This document is generated from a scoped inventory; it contains no claim about breaking, stressing or weakening any cryptographic mechanism._
+_harch-crypto-engine v0.2.1 — defensive discovery. This document is generated from a scoped inventory; it contains no claim about breaking, stressing or weakening any cryptographic mechanism._
 
-**Generated:** 2026-12-03 10:50 UTC  
+**Generated:** 2026-12-04 20:06 UTC  
 **Scope:** lab:// (portable demo dataset)  
 **Method:** NIST IR 8547 timeline (deprecation after 2030, disallowance after 2035); priorities computed by the documented, reproducible risk engine.
 
@@ -27,13 +27,13 @@ The estate depends on public-key mechanisms that NIST IR 8547 deprecates after 2
 | 4 | source-reference | rsa | — | `lab://src/payments_service.py` |
 | 5 | source-reference | rsa | — | `lab://src/legacy_gateway.js` |
 | 6 | certificate | rsaEncryption | 2048 | `lab://certs/portal_rsa2048.pem` |
-| 7 | jwt | RS256 | — | `lab://tokens/session_rs256.json` |
-| 8 | source-reference | sha1 | — | `lab://src/legacy_gateway.js` |
-| 9 | private-key | rsa | 3072 | `lab://certs/ca_root_rsa3072.key` |
-| 10 | private-key | rsa | 2048 | `lab://certs/portal_rsa2048.key` |
-| 11 | private-key | ec | 256 | `lab://certs/api_ecdsa_p256.key` |
-| 12 | jwk | ES256 | — | `lab://tokens/keys_jwk.json` |
-| 13 | tls-endpoint | rsaEncryption | 2048 | `127.0.0.1:18443` |
+| 7 | source-reference | sha1 | — | `lab://src/legacy_gateway.js` |
+| 8 | jwt | RS256 | — | `lab://tokens/session_rs256.json` |
+| 9 | tls-endpoint | rsaEncryption | 2048 | `127.0.0.1:18443` |
+| 10 | private-key | ec | 256 | `lab://certs/api_ecdsa_p256.key` |
+| 11 | private-key | rsa | 3072 | `lab://certs/ca_root_rsa3072.key` |
+| 12 | private-key | rsa | 2048 | `lab://certs/portal_rsa2048.key` |
+| 13 | jwk | ES256 | — | `lab://tokens/keys_jwk.json` |
 | 14 | certificate | id-ecPublicKey | 256 | `lab://certs/api_ecdsa_p256.pem` |
 | 15 | jwt | HS256 | — | `lab://tokens/legacy_hs256.json` |
 | 16 | source-reference | ml-kem | — | `lab://src/pqc_pilot.go` |
@@ -50,13 +50,13 @@ Score and deadline are computed by the documented risk engine (weights fixed in 
 | 4 | 103 | 2030 | rsa `lab://src/payments_service.py` | quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2 |
 | 5 | 96 | 2030 | rsa `lab://src/legacy_gateway.js` | quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2 |
 | 6 | 86 | 2030 | rsaEncryption `lab://certs/portal_rsa2048.pem` | quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2 |
-| 7 | 86 | 2030 | RS256 `lab://tokens/session_rs256.json` | quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2 |
-| 8 | 86 | 2030 | sha1 `lab://src/legacy_gateway.js` | SHA-1 in the signature path — disallowed after 2030 (NIST IR 8547) |
-| 9 | 81 | 2030 | rsa `lab://certs/ca_root_rsa3072.key` | quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2 |
-| 10 | 81 | 2030 | rsa `lab://certs/portal_rsa2048.key` | quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2 |
-| 11 | 81 | 2030 | ec `lab://certs/api_ecdsa_p256.key` | quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2 |
-| 12 | 81 | 2030 | ES256 `lab://tokens/keys_jwk.json` | quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2 |
-| 13 | 81 | 2030 | rsaEncryption `127.0.0.1:18443` | quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2 |
+| 7 | 86 | 2030 | sha1 `lab://src/legacy_gateway.js` | SHA-1 in the signature path — disallowed after 2030 (NIST IR 8547) |
+| 8 | 86 | 2030 | RS256 `lab://tokens/session_rs256.json` | quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2 |
+| 9 | 81 | 2030 | rsaEncryption `127.0.0.1:18443` | quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2 |
+| 10 | 81 | 2030 | ec `lab://certs/api_ecdsa_p256.key` | quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2 |
+| 11 | 81 | 2030 | rsa `lab://certs/ca_root_rsa3072.key` | quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2 |
+| 12 | 81 | 2030 | rsa `lab://certs/portal_rsa2048.key` | quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2 |
+| 13 | 81 | 2030 | ES256 `lab://tokens/keys_jwk.json` | quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2 |
 | 14 | 56 | 2030 | id-ecPublicKey `lab://certs/api_ecdsa_p256.pem` | quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2 |
 | 15 | 20 | 2035 | HS256 `lab://tokens/legacy_hs256.json` | replacement complexity tier 2/3 — longer work starts earlier |
 | 16 | 0 | — | ml-kem `lab://src/pqc_pilot.go` | post-quantum standard (FIPS 203/204/205) — no migration needed |
@@ -72,8 +72,8 @@ Each mechanism is tied to the data it protects and that data's confidentiality h
 | `lab://src/payments_service.py` | payment service key material | 5/5 | 2036 |
 | `lab://src/legacy_gateway.js` | legacy gateway sessions | 4/5 | 2033 |
 | `lab://certs/portal_rsa2048.pem` | customer portal sessions | 3/5 | 2032 |
-| `lab://tokens/session_rs256.json` | portal session tokens | 3/5 | 2031 |
 | `lab://src/legacy_gateway.js` | legacy gateway sessions | 4/5 | 2033 |
+| `lab://tokens/session_rs256.json` | portal session tokens | 3/5 | 2031 |
 | `lab://certs/api_ecdsa_p256.pem` | internal API authentication | 2/5 | 2029 |
 | `lab://tokens/legacy_hs256.json` | legacy mobile sessions | 2/5 | 2028 |
 | `lab://src/pqc_pilot.go` | pqc pilot channel | 5/5 | 2040 |

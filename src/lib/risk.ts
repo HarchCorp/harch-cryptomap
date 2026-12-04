@@ -214,6 +214,22 @@ export interface QueueItem {
   reasons: string[];
 }
 
+/** Canonical total order for equal scores — mirror of `_tiebreak` in the
+ * Python engine (harch_crypto/risk.py): score desc, then location asc, then
+ * id asc. Ties must NOT keep input order — upstream input order is
+ * filesystem-scan dependent, and the queue is reproducible by contract.
+ * (ASCII-safe string compare: JS compares UTF-16 units, Python code points;
+ * identical for the ASCII locations the engine emits.) */
+const tiebreak = (a: QueueItem, b: QueueItem): number => {
+  const cmp = (x: string, y: string) => (x < y ? -1 : x > y ? 1 : 0);
+  return (
+    b.score - a.score ||
+    cmp(String(a.asset.location ?? ""), String(b.asset.location ?? "")) ||
+    cmp(String((a.asset as { id?: string }).id ?? ""),
+        String((b.asset as { id?: string }).id ?? ""))
+  );
+};
+
 /** register: location (or asset id) -> context. Returns the ordered queue. */
 export function prioritize(assets: CryptoAsset[], register: Record<string, AssetContext>): QueueItem[] {
   const out = assets.map((a) => {
@@ -221,7 +237,7 @@ export function prioritize(assets: CryptoAsset[], register: Record<string, Asset
     const r = score(a, ctx);
     return { rank: 0, asset: a, ctx, ...r };
   });
-  out.sort((x, y) => y.score - x.score);
+  out.sort(tiebreak);
   out.forEach((item, i) => {
     item.rank = i + 1;
   });

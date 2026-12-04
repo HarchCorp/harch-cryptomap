@@ -24,3 +24,27 @@ jobs:
         run: bun run test
       - name: Build
         run: bun run build
+
+  dataset-sync:
+    name: dataset provenance (engine re-export at pinned tag)
+    # Chantier 46 / roadmap rank 5: this dataset is generated, never
+    # hand-edited. The check re-exports from the engine tag the dataset
+    # itself pins (engine field in data/lab/inventory.json) and requires a
+    # byte-faithful reproduction modulo declared per-run noise. Fails on
+    # hand-edits, partial refreshes, and pins to unreleased engine versions.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the engine version pinned by the dataset
+        run: |
+          ver=$(python3 -c 'import json; print(json.load(open("data/lab/inventory.json"))["engine"].split("/")[1])')
+          echo "ENGINE_PIN=$ver" >> "$GITHUB_ENV"
+          echo "dataset pins engine $ver"
+      - name: Clone the engine at that tag (public repo, read-only)
+        run: git clone --depth 1 --branch "v$ENGINE_PIN" https://github.com/HarchCorp/harch-crypto-engine /tmp/engine
+      - name: Fresh export from the pinned engine
+        run: python3 /tmp/engine/lab/export_demo.py
+      - name: Sync check vs committed dataset
+        run: |
+          cd /tmp/engine
+          python3 lab/check_sync.py lab/out/demo "$GITHUB_WORKSPACE/data/lab"

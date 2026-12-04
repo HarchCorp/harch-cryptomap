@@ -235,3 +235,42 @@ describe("prioritize / summarize — register resolution and tallies", () => {
     expect(s.alreadyPqc).toBe(1);
   });
 });
+
+describe("prioritize — canonical tie-break (chantier 46 parity)", () => {
+  it("orders equal scores by location, never by input order", () => {
+    // mirror of _tiebreak in harch_crypto/risk.py — the queue is a
+    // reproducible contract: ties break by (location, id), not by the
+    // filesystem-dependent input order.
+    const make = (loc: string): CryptoAsset => ({
+      kind: "private-key",
+      location: loc,
+      algorithm: "rsa",
+      key_size: 2048,
+    });
+    const ctx = { sensitivity: 3, horizon: 2032, complexity: 2 };
+    const ab = prioritize([make("lab://a"), make("lab://b")], {
+      "lab://a": ctx,
+      "lab://b": ctx,
+    });
+    const ba = prioritize([make("lab://b"), make("lab://a")], {
+      "lab://a": ctx,
+      "lab://b": ctx,
+    });
+    expect(ab.map((x) => x.asset.location)).toEqual(["lab://a", "lab://b"]);
+    expect(ba.map((x) => x.asset.location)).toEqual(["lab://a", "lab://b"]);
+    expect(ba.map((x) => x.rank)).toEqual([1, 2]);
+  });
+
+  it("falls back to id when location is absent (engine order: location, id)", () => {
+    const make = (id: string): CryptoAsset => ({
+      kind: "private-key",
+      location: "",
+      algorithm: "rsa",
+      key_size: 2048,
+      id,
+    } as CryptoAsset);
+    const q = prioritize([make("k2"), make("k1")], {});
+    expect(q.map((x) => (x.asset as { id?: string }).id)).toEqual(["k1", "k2"]);
+    expect(q.map((x) => x.rank)).toEqual([1, 2]);
+  });
+});

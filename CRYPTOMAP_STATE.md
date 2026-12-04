@@ -2,7 +2,7 @@
 
 ## Status
 
-Healthy and green — **37/37 tests**, lint/typecheck clean; **2026-12-05: coordinated classification alignment with the engine (roadmap rank 4)** — parameterized PQC names (`ml-kem-768`, `ml-dsa-65`, `slh-dsa-sha2-256s`) resolve to their families on both sides, with parity vectors. Chantier 35 (2026-12-04): conversion path live. Last updated 2026-12-05.
+Healthy and green — **39/39 tests**, lint/typecheck/build clean; **2026-12-05 (chantier 46): dataset pins engine v0.2.1 and the provenance is machine-enforced in CI on both sides** (fresh export from the pinned tag must reproduce the committed dataset modulo declared per-run noise). Chantier 35 (2026-12-04): conversion path live. Last updated 2026-12-05.
 
 ## What the project is
 
@@ -25,18 +25,20 @@ renders the migration queue, the system-level dependency graph (frozen contract
 | `src/lib/data.ts` | typed dataset loading, `byFamily`/`byKind`, `renderMarkdown` |
 | `src/components/dashboard/*` | KPI band, charts, priority table, dependency graph (hand-rolled layered SVG), context tuner, register table, exports |
 | `src/tests/*.test.ts` | parity (3), graph parser/views (16), scoring vectors (16) |
-| `data/lab/*` | engine v0.2.0 dataset: inventory (16 assets), report (reference), cbom, register, graph, report.md, PROVENANCE.md |
+| `data/lab/*` | engine v0.2.1 dataset: inventory (16 assets), report (reference), cbom, register, graph, report.md, PROVENANCE.md |
 | `scripts/refresh_demo.sh`, `scripts/gen_provisional_graph.py` | engine → dataset refresh; offline graph fallback |
-| `.github/workflows/ci.yml` | bun: install → lint → typecheck → test → build |
+| `.github/workflows/ci.yml` | bun: install → lint → typecheck → test → build; plus `dataset-sync` (re-export from the pinned engine tag + `lab/check_sync.py`) |
 
 ## What works
 
-- `bun run test` → 35/35 (was 18/18 before this session; +1 graph alias test, +1 no-drop
-  smoke assertion, +16 scoring vectors — counts folded into the same files).
+- `bun run test` → 39/39 (37 + 2 canonical tie-break vectors).
 - `bun run lint`, `bun run typecheck`, `bun run build` all exit 0 (build output: 5 routes,
   `/demo` statically prerendered).
 - TS/Python parity: every score, rank, deadline and reason list of `report.json`
   reproduced item by item; exposure summary + determinism asserted.
+- **Dataset sync (chantier 46)**: `python3 lab/check_sync.py` from engine v0.2.1
+  tag-clone reproduces `data/lab/` exactly modulo declared noise — verified
+  locally exactly as the CI job runs it.
 - Graph contract parsing: strict structure, lenient content, now loss-free on the
   committed dataset (34/34 nodes, 33/33 edges after the alias fix).
 - Exports (JSON/Markdown/CBOM/graph) of the current, possibly re-tuned state; client-side only.
@@ -45,7 +47,27 @@ renders the migration queue, the system-level dependency graph (frozen contract
 
 - Nothing broken at HEAD. Open items are ranked under "Findings not yet fixed".
 
-## Work completed this session
+## Work completed this session (2026-12-05, chantier 46 — roadmap rank 5)
+
+1. **Canonical tie-break mirrored** in `src/lib/risk.ts` (`prioritize`):
+   equal scores order by (location, id) — mirror of `_tiebreak` in the
+   engine's `risk.py` (v0.2.1). The old sort kept input order on ties, which
+   is filesystem-dependent upstream; ranks 9/11 of the demo report could
+   legitimately differ between the Python export and the TS port on a fresh
+   dataset. +2 unit vectors (input-order independence, id fallback).
+2. **Dataset refreshed from engine v0.2.1** via `scripts/refresh_demo.sh`:
+   `engine` field pins `harch-crypto-engine/0.2.1`; asset arrays and tied
+   ranks are now canonical. Zero score drift (parity test reproduces every
+   item on the refreshed dataset).
+3. **CI `dataset-sync` job**: reads the pinned version from the dataset's
+   own `engine` field, clones the engine **at that tag** (public repo),
+   re-exports, and requires `lab/check_sync.py` to pass against the
+   committed `data/lab/` — hand-edits, partial refreshes and pins to
+   unreleased engine versions now fail the build. PROVENANCE.md documents
+   the enforced convention and the refresh policy (refresh from a released
+   tag, not unreleased `main`).
+
+## Work completed in the previous session
 
 1. **Classification alignment (roadmap rank 4, coordinated with
    harch-crypto-engine)**: `src/lib/risk.ts` classify now resolves

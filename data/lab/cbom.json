@@ -1,11 +1,29 @@
 {
  "schema": "harch-cryptomap-cbom/0",
- "generated_at": "2026-12-03T10:50:38.997685+00:00",
- "generator": "harch-crypto-engine 0.2.0 (defensive discovery)",
+ "generated_at": "2026-12-04T20:06:31.287530+00:00",
+ "generator": "harch-crypto-engine 0.2.1 (defensive discovery)",
  "meta": {
   "scope": "lab://"
  },
  "assets": [
+  {
+   "algorithm": "ec",
+   "keySize": 256,
+   "kind": "private-key",
+   "location": "lab://certs/api_ecdsa_p256.key",
+   "protocol": null,
+   "signature": null,
+   "expires": null
+  },
+  {
+   "algorithm": "id-ecPublicKey",
+   "keySize": 256,
+   "kind": "certificate",
+   "location": "lab://certs/api_ecdsa_p256.pem",
+   "protocol": null,
+   "signature": "ecdsa-with-SHA256",
+   "expires": "2036-12-01T20:06:30+00:00"
+  },
   {
    "algorithm": "rsa",
    "keySize": 3072,
@@ -17,21 +35,12 @@
   },
   {
    "algorithm": "rsaEncryption",
-   "keySize": 2048,
+   "keySize": 3072,
    "kind": "certificate",
-   "location": "lab://certs/portal_rsa2048.pem",
+   "location": "lab://certs/ca_root_rsa3072.pem",
    "protocol": null,
    "signature": "sha256WithRSAEncryption",
-   "expires": "2036-11-30T10:50:38+00:00"
-  },
-  {
-   "algorithm": "rsaEncryption",
-   "keySize": 1024,
-   "kind": "certificate",
-   "location": "lab://certs/legacy_payment_rsa1024.pem",
-   "protocol": null,
-   "signature": "sha256WithRSAEncryption",
-   "expires": "2036-11-30T10:50:38+00:00"
+   "expires": "2036-12-01T20:06:30+00:00"
   },
   {
    "algorithm": "rsa",
@@ -43,6 +52,15 @@
    "expires": null
   },
   {
+   "algorithm": "rsaEncryption",
+   "keySize": 1024,
+   "kind": "certificate",
+   "location": "lab://certs/legacy_payment_rsa1024.pem",
+   "protocol": null,
+   "signature": "sha256WithRSAEncryption",
+   "expires": "2036-12-01T20:06:30+00:00"
+  },
+  {
    "algorithm": "rsa",
    "keySize": 2048,
    "kind": "private-key",
@@ -52,58 +70,13 @@
    "expires": null
   },
   {
-   "algorithm": "ec",
-   "keySize": 256,
-   "kind": "private-key",
-   "location": "lab://certs/api_ecdsa_p256.key",
-   "protocol": null,
-   "signature": null,
-   "expires": null
-  },
-  {
    "algorithm": "rsaEncryption",
-   "keySize": 3072,
+   "keySize": 2048,
    "kind": "certificate",
-   "location": "lab://certs/ca_root_rsa3072.pem",
+   "location": "lab://certs/portal_rsa2048.pem",
    "protocol": null,
    "signature": "sha256WithRSAEncryption",
-   "expires": "2036-11-30T10:50:38+00:00"
-  },
-  {
-   "algorithm": "id-ecPublicKey",
-   "keySize": 256,
-   "kind": "certificate",
-   "location": "lab://certs/api_ecdsa_p256.pem",
-   "protocol": null,
-   "signature": "ecdsa-with-SHA256",
-   "expires": "2036-11-30T10:50:38+00:00"
-  },
-  {
-   "algorithm": "ES256",
-   "keySize": null,
-   "kind": "jwk",
-   "location": "lab://tokens/keys_jwk.json",
-   "protocol": null,
-   "signature": null,
-   "expires": null
-  },
-  {
-   "algorithm": "HS256",
-   "keySize": null,
-   "kind": "jwt",
-   "location": "lab://tokens/legacy_hs256.json",
-   "protocol": null,
-   "signature": null,
-   "expires": null
-  },
-  {
-   "algorithm": "RS256",
-   "keySize": null,
-   "kind": "jwt",
-   "location": "lab://tokens/session_rs256.json",
-   "protocol": null,
-   "signature": null,
-   "expires": null
+   "expires": "2036-12-01T20:06:30+00:00"
   },
   {
    "algorithm": "rsa",
@@ -142,13 +115,40 @@
    "expires": null
   },
   {
+   "algorithm": "ES256",
+   "keySize": null,
+   "kind": "jwk",
+   "location": "lab://tokens/keys_jwk.json",
+   "protocol": null,
+   "signature": null,
+   "expires": null
+  },
+  {
+   "algorithm": "HS256",
+   "keySize": null,
+   "kind": "jwt",
+   "location": "lab://tokens/legacy_hs256.json",
+   "protocol": null,
+   "signature": null,
+   "expires": null
+  },
+  {
+   "algorithm": "RS256",
+   "keySize": null,
+   "kind": "jwt",
+   "location": "lab://tokens/session_rs256.json",
+   "protocol": null,
+   "signature": null,
+   "expires": null
+  },
+  {
    "algorithm": "rsaEncryption",
    "keySize": 2048,
    "kind": "tls-endpoint",
    "location": "127.0.0.1:18443",
    "protocol": "TLSv1.3",
    "signature": "sha256WithRSAEncryption",
-   "expires": "2036-11-30T10:50:38+00:00"
+   "expires": "2036-12-01T20:06:30+00:00"
   }
  ]
 }

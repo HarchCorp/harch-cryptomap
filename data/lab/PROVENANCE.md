@@ -3,9 +3,17 @@
 This dataset is **generated** — do not edit by hand.
 
 - Generator: `lab/export_demo.py` in
-  [HarchCorp/harch-crypto-engine](https://github.com/HarchCorp/harch-crypto-engine) (v0.2.0)
+  [HarchCorp/harch-crypto-engine](https://github.com/HarchCorp/harch-crypto-engine)
+  (v0.2.1)
 - Command: `python3 lab/export_demo.py` → copies the JSON files and the
   Markdown report here (`scripts/refresh_demo.sh` does it in one step)
+- **The convention is machine-enforced (chantier 46, 2026-12-05)**: this CI
+  job clones the engine **at the exact tag recorded in `inventory.json`'s
+  `engine` field**, re-exports the dataset and requires a faithful
+  reproduction modulo declared per-run noise (`lab/check_sync.py` in the
+  engine). The engine's CI runs the mirror check against this directory on
+  every push. A failure here means a hand-edit, a partial refresh, or a pin
+  to an unreleased engine version — regenerate; never patch by hand.
 - Content: laboratory fixtures ONLY — certificates (RSA-1024/2048/3072,
   ECDSA P-256), JOSE artefacts (RS256/HS256 JWT, EC JWK), source files with
   deliberate cryptographic references, and one ephemeral local TLS endpoint.
@@ -13,7 +21,9 @@ This dataset is **generated** — do not edit by hand.
 - Locations use the portable `lab://` scheme — no host paths are embedded.
 - The `report.json` scores are computed by the **Python engine** and are the
   reference for the application's TypeScript port (`src/lib/risk.ts`).
-  Parity is enforced by `src/tests/risk-parity.test.ts`.
+  Parity is enforced by `src/tests/risk-parity.test.ts` — including the
+  canonical tie-break (score desc, then location, id) both engines share
+  since engine v0.2.1.
 
 ## Files
 
@@ -51,3 +61,7 @@ Regenerate after any engine change:
 ```bash
 ./scripts/refresh_demo.sh   # engine repo -> this dataset, then run parity tests
 ```
+
+Refresh policy: the dataset pins a **released** engine tag (the `engine`
+field). Refresh after the engine release is out, not from unreleased `main`
+— otherwise the CI clone of that tag cannot reproduce the dataset.
