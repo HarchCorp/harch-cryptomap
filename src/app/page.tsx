@@ -177,6 +177,41 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* commercial conversion path — chantier 35 */}
+      <section className="border-b border-border bg-ink-2">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+          <div className="grid gap-8 lg:grid-cols-[2fr_1fr] lg:items-center">
+            <div>
+              <p className="eyebrow">From the lab to your estate</p>
+              <h2 className="mt-4 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                The methodology behind this dashboard is a purchasable assessment.
+              </h2>
+              <p className="mt-4 max-w-2xl text-sm leading-6 text-muted-foreground">
+                A Post-Quantum Exposure Assessment delivered by Harch Security
+                engineers: one defined scope, one written report, one published
+                fee — three fixed-fee tiers (€1,900 / €4,900 / €12,500 ex.
+                VAT), with the cryptographic inventory and NIST IR 8547
+                ranking this application demonstrates on the lab dataset.
+              </p>
+            </div>
+            <div className="flex flex-col items-start gap-3">
+              <Button asChild size="lg" className="font-medium">
+                <a
+                  href="https://harchsecurity.tech/en/pqc-assessment"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  See the published fees <ArrowRight className="size-4" aria-hidden="true" />
+                </a>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="border-border">
+                <Link href="/methodology">What the assessment delivers</Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

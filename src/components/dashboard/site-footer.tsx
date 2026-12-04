@@ -21,6 +21,11 @@ const ECOSYSTEM = [
     label: "The branch",
     note: "harchsecurity.tech",
   },
+  {
+    href: "https://harchsecurity.tech/en/pqc-assessment",
+    label: "PQC assessment",
+    note: "published fees",
+  },
 ];
 
 export function SiteFooter() {
