@@ -25,6 +25,41 @@ jobs:
       - name: Build
         run: bun run build
 
+  viewport:
+    name: 390px viewport policy (0px overflow)
+    # Roadmap rank 8 / finding 2: the mobile no-horizontal-scroll policy
+    # was design-mitigated and VLM-verified but never machine-checked.
+    # Loads each route at 390x844 against the production build and fails
+    # on any page-level horizontal overflow.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install
+        run: bun install --frozen-lockfile || bun install
+      - name: Build
+        run: bun run build
+      - name: Playwright browser cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-1.57
+      - name: Install Playwright chromium
+        run: bunx playwright install chromium
+      - name: Start production server
+        run: |
+          (bun run start > /tmp/next.log 2>&1 &)
+          for i in $(seq 1 60); do
+            curl -sf http://localhost:3000/ > /dev/null && break
+            sleep 1
+          done
+          curl -sf http://localhost:3000/ > /dev/null
+      - name: 390px overflow check (/ , /demo , /methodology)
+        run: BASE_URL=http://localhost:3000 bun run test:viewport
+
   dataset-sync:
     name: dataset provenance (engine re-export at pinned tag)
     # Chantier 46 / roadmap rank 5: this dataset is generated, never

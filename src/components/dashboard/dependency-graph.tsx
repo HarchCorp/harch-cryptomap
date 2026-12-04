@@ -630,16 +630,36 @@ function ChainBreadcrumb({ g, chain }: { g: GraphData; chain: Chain }) {
 /** Expanded: full path with node labels + per-edge evidence, reasons, meta. */
 function ChainDetail({ g, chain }: { g: GraphData; chain: Chain }) {
   const lookup = nodeMap(g);
-  const edgeByKey = useMemo(
-    () => new Map(g.edges.map((e) => [`${e.from}>${e.to}`, e] as const)),
+  // Edges grouped per node pair, ordered by type — the chain path carries
+  // node ids only, so a step's edges are resolved by pair. Keying by the
+  // pair alone would collide when two edge types share a pair (e.g.
+  // `protects` + `uses_algorithm` on the same system→asset), silently
+  // dropping evidence; every edge of the pair is rendered (roadmap rank 8
+  // / finding 3: identity is from>to>type).
+  const edgesByPair = useMemo(
+    () => {
+      const m = new Map<string, GraphEdge[]>();
+      for (const e of g.edges) {
+        const k = `${e.from}>${e.to}`;
+        const list = m.get(k) ?? [];
+        list.push(e);
+        m.set(k, list);
+      }
+      for (const list of m.values()) {
+        list.sort((a, b) => (a.type < b.type ? -1 : a.type > b.type ? 1 : 0));
+      }
+      return m;
+    },
     [g]
   );
 
   const steps = chain.path.map((id, i) => {
     const node = lookup.get(id);
-    const edge: GraphEdge | undefined =
-      i < chain.path.length - 1 ? edgeByKey.get(`${id}>${chain.path[i + 1]}`) : undefined;
-    return { node, id, edge };
+    const pairEdges: GraphEdge[] =
+      i < chain.path.length - 1
+        ? edgesByPair.get(`${id}>${chain.path[i + 1]}`) ?? []
+        : [];
+    return { node, id, pairEdges };
   });
 
   return (
@@ -669,14 +689,15 @@ function ChainDetail({ g, chain }: { g: GraphData; chain: Chain }) {
                     )}
                   </span>
                 </div>
-                {s.edge && (
-                  <div className="ml-3 flex flex-wrap items-baseline gap-x-2 border-l border-border py-1 pl-3">
-                    <span className="font-mono text-[11px] text-primary">↳ {s.edge.type}</span>
+                {s.pairEdges.map((e) => (
+                  <div key={`${e.from}>${e.to}>${e.type}`}
+                       className="ml-3 flex flex-wrap items-baseline gap-x-2 border-l border-border py-1 pl-3">
+                    <span className="font-mono text-[11px] text-primary">↳ {e.type}</span>
                     <span className="font-mono text-[11px] text-muted-foreground">
-                      evidence: {s.edge.evidence || "—"}
+                      evidence: {e.evidence || "—"}
                     </span>
                   </div>
-                )}
+                ))}
               </li>
             ))}
           </ol>

@@ -47,6 +47,19 @@ renders the migration queue, the system-level dependency graph (frozen contract
 
 - Nothing broken at HEAD. Open items are ranked under "Findings not yet fixed".
 
+## Work completed this session — chantier 48 (2026-12-05, roadmap rank 8)
+
+1. **390 px viewport policy machine-enforced** (`scripts/viewport_check.mjs` +
+   `test:viewport` script + CI `viewport` job with cached Playwright
+   chromium): `/`, `/demo` and `/methodology` load at 390×844 against the
+   production build; any page-level horizontal overflow fails the build.
+   Verified locally: all 3 routes PASS (0px), and the detector was
+   negative-tested (an injected 600px element is caught: overflow 210px).
+2. **ChainDetail edge collision fixed**: edges are now grouped per node
+   pair and every edge of the pair is rendered (identity `from>to>type`,
+   order by type) — when the engine emits multiple edge types between the
+   same pair, no evidence is silently dropped.
+
 ## Work completed this session (2026-12-05, chantier 46 — roadmap rank 5)
 
 1. **Canonical tie-break mirrored** in `src/lib/risk.ts` (`prioritize`):
@@ -110,13 +123,8 @@ Commands and observed results (bun 1.x present at `/usr/local/bin/bun`):
    unknown (no PQC status, deadline null) instead of `pqc_standard`. Pinned as current
    behavior in `src/tests/risk-scoring.test.ts` with a comment. Needs verification against
    the Python engine (cross-repo); fix on both sides by adding composite names to the KB.
-2. **0px mobile overflow policy has no automated enforcement.** Mitigated by design
-   (SVG wrapped in `overflow-x-auto` + `min-w-[880px]`, truncated labels, `flex-wrap`
-   legends — `src/components/dashboard/dependency-graph.tsx:324`) and the VLM verdict, but
-   no DOM test exists. A Playwright assertion at 390 px viewport would make it CI-testable.
-3. **ChainDetail edge lookup can collide.** `edgeByKey` keys on `${from}>${to}` only
-   (`dependency-graph.tsx:634`); two edge types between the same node pair would collide
-   (last wins). No such pair in the current dataset.
+2. ~~0px mobile overflow policy has no automated enforcement~~ **DONE (2026-12-05, chantier 48)**: `scripts/viewport_check.mjs` + CI `viewport` job — each route loaded at 390×844 against the production build, page-level `scrollWidth > clientWidth` fails the build (internal scroll containers excluded by design; detector negative-tested with an injected 600px element).
+3. ~~ChainDetail edge lookup can collide~~ **DONE (2026-12-05, chantier 48)**: edges grouped per pair and rendered ALL (identity `from>to>type`, deterministic order by type) — no evidence silently dropped when a node pair carries multiple edge types.
 4. **KB dead key.** `KB["rsaEncryption"]` (mixed case) is unreachable — `classify`
    lowercases input first; the `rsa` prefix resolves identically. Cosmetic; align with the
    engine's KB when convenient.
