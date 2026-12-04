@@ -2,7 +2,7 @@
 
 ## Status
 
-Healthy and green — **39/39 tests**, lint/typecheck/build clean; **2026-12-05 (chantier 46): dataset pins engine v0.2.1 and the provenance is machine-enforced in CI on both sides** (fresh export from the pinned tag must reproduce the committed dataset modulo declared per-run noise). Chantier 35 (2026-12-04): conversion path live. Last updated 2026-12-05.
+Healthy and green — **41/41 tests**, lint/typecheck/build clean, viewport policy machine-checked at 390px; dataset pins engine **v0.2.2** (crv-only JWK classification mirrored — a P-256 JWK no longer scores 0 as "unknown" on either side); provenance machine-enforced in CI on both sides. Last updated 2026-12-05.
 
 ## What the project is
 
@@ -31,9 +31,10 @@ renders the migration queue, the system-level dependency graph (frozen contract
 
 ## What works
 
-- `bun run test` → 39/39 (37 + 2 canonical tie-break vectors).
+- `bun run test` → 41/41 (39 + 2 crv-only-JWK vectors).
 - `bun run lint`, `bun run typecheck`, `bun run build` all exit 0 (build output: 5 routes,
   `/demo` statically prerendered).
+- `bun run test:viewport` → 3/3 routes PASS at 390px (0px overflow), detector negative-tested.
 - TS/Python parity: every score, rank, deadline and reason list of `report.json`
   reproduced item by item; exposure summary + determinism asserted.
 - **Dataset sync (chantier 46)**: `python3 lab/check_sync.py` from engine v0.2.1
@@ -46,6 +47,17 @@ renders the migration queue, the system-level dependency graph (frozen contract
 ## What is broken or incomplete
 
 - Nothing broken at HEAD. Open items are ranked under "Findings not yet fixed".
+
+## Work completed this session — chantier 49 (2026-12-05, engine v0.2.2)
+
+1. **Cr-only JWK classification mirrored**: TS KB gains the eight
+   curve-name entries (engine v0.2.2) — `p-256`/`secp256r1`/… classify onto
+   the ec family instead of "unknown" (score 0). +2 vectors (all eight
+   names; the no-key_size scoring path).
+2. **Dataset refreshed from engine v0.2.2** — `engine` field pins
+   `harch-crypto-engine/0.2.2`; diff is the engine string + declared
+   per-run noise only (zero drift: no crv-only JWK in the demo fixtures);
+   check_sync exit 0, parity 41/41.
 
 ## Work completed this session — chantier 48 (2026-12-05, roadmap rank 8)
 

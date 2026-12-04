@@ -1,12 +1,12 @@
 {
- "engine": "harch-crypto-engine/0.2.1",
+ "engine": "harch-crypto-engine/0.2.2",
  "scope": "lab://",
  "summary": {
   "total": 16,
   "quantum_vulnerable": 13,
   "weak_keys": 2,
   "already_pqc": 1,
-  "generated_at": "2026-12-04T20:06:31.283426+00:00"
+  "generated_at": "2026-12-04T20:36:59.926429+00:00"
  },
  "priorities": [
   {
@@ -19,10 +19,10 @@
     "algorithm": "rsaEncryption",
     "key_size": 1024,
     "signature": "sha256WithRSAEncryption",
-    "expires": "2036-12-01T20:06:30+00:00",
+    "expires": "2036-12-01T20:36:59+00:00",
     "subject": "CN=legacy-payment.lab.harch",
     "issuer": "CN=lab-root-ca.harch",
-    "spki_sha256": "872cafd5399601ed92923b1450d2e54625ca54642aabcec03bf6729601e29ac4",
+    "spki_sha256": "8bed109fa262b955947b539dfb5a388aa982b434ad7c7717bb6b0139009d10fc",
     "source": "certfile"
    },
    "ctx": {
@@ -49,10 +49,10 @@
     "algorithm": "rsaEncryption",
     "key_size": 3072,
     "signature": "sha256WithRSAEncryption",
-    "expires": "2036-12-01T20:06:30+00:00",
+    "expires": "2036-12-01T20:36:58+00:00",
     "subject": "CN=lab-root-ca.harch",
     "issuer": "CN=lab-root-ca.harch",
-    "spki_sha256": "608121d27baccb4c00b2218a1fbbad6f2848b7996d0f9084e2ba29b1d0f932ee",
+    "spki_sha256": "8f714a1396e90138626f0a8ffe13203c97c59e66a65b18c3a2ec81f4dc346d6f",
     "source": "certfile"
    },
    "ctx": {
@@ -77,7 +77,7 @@
     "location": "lab://certs/legacy_payment_rsa1024.key",
     "algorithm": "rsa",
     "key_size": 1024,
-    "spki_sha256": "872cafd5399601ed92923b1450d2e54625ca54642aabcec03bf6729601e29ac4",
+    "spki_sha256": "8bed109fa262b955947b539dfb5a388aa982b434ad7c7717bb6b0139009d10fc",
     "source": "certfile"
    },
    "ctx": {},
@@ -148,10 +148,10 @@
     "algorithm": "rsaEncryption",
     "key_size": 2048,
     "signature": "sha256WithRSAEncryption",
-    "expires": "2036-12-01T20:06:30+00:00",
+    "expires": "2036-12-01T20:36:59+00:00",
     "subject": "CN=portal.lab.harch",
     "issuer": "CN=lab-root-ca.harch",
-    "spki_sha256": "51bbd8d0d054a8721d7ff1f90064cb4a03bc4ad0c2816c2828e9932f3a90fd35",
+    "spki_sha256": "9278a00452723adb7a3432c1a0561de6210172782a5479548691532fcaae4a62",
     "source": "certfile"
    },
    "ctx": {
@@ -228,8 +228,8 @@
     "signature": "sha256WithRSAEncryption",
     "protocol": "TLSv1.3",
     "cipher": "TLS_AES_256_GCM_SHA384",
-    "expires": "2036-12-01T20:06:30+00:00",
-    "spki_sha256": "51bbd8d0d054a8721d7ff1f90064cb4a03bc4ad0c2816c2828e9932f3a90fd35",
+    "expires": "2036-12-01T20:36:59+00:00",
+    "spki_sha256": "9278a00452723adb7a3432c1a0561de6210172782a5479548691532fcaae4a62",
     "source": "tls"
    },
    "ctx": {},
@@ -249,7 +249,7 @@
     "algorithm": "ec",
     "key_size": 256,
     "curve": "prime256v1",
-    "spki_sha256": "6cd844761019543afc82272e93a0a960ada286235cee5ac850e8f97ea095b97b",
+    "spki_sha256": "3ec795b45501be3a2e3139849788e60a980f49dfb6061355419458b1aea4f91e",
     "source": "certfile"
    },
    "ctx": {},
@@ -268,7 +268,7 @@
     "location": "lab://certs/ca_root_rsa3072.key",
     "algorithm": "rsa",
     "key_size": 3072,
-    "spki_sha256": "608121d27baccb4c00b2218a1fbbad6f2848b7996d0f9084e2ba29b1d0f932ee",
+    "spki_sha256": "8f714a1396e90138626f0a8ffe13203c97c59e66a65b18c3a2ec81f4dc346d6f",
     "source": "certfile"
    },
    "ctx": {},
@@ -287,7 +287,7 @@
     "location": "lab://certs/portal_rsa2048.key",
     "algorithm": "rsa",
     "key_size": 2048,
-    "spki_sha256": "51bbd8d0d054a8721d7ff1f90064cb4a03bc4ad0c2816c2828e9932f3a90fd35",
+    "spki_sha256": "9278a00452723adb7a3432c1a0561de6210172782a5479548691532fcaae4a62",
     "source": "certfile"
    },
    "ctx": {},
@@ -325,10 +325,10 @@
     "algorithm": "id-ecPublicKey",
     "key_size": 256,
     "signature": "ecdsa-with-SHA256",
-    "expires": "2036-12-01T20:06:30+00:00",
+    "expires": "2036-12-01T20:36:59+00:00",
     "subject": "CN=api.lab.harch",
     "issuer": "CN=api.lab.harch",
-    "spki_sha256": "6cd844761019543afc82272e93a0a960ada286235cee5ac850e8f97ea095b97b",
+    "spki_sha256": "3ec795b45501be3a2e3139849788e60a980f49dfb6061355419458b1aea4f91e",
     "source": "certfile"
    },
    "ctx": {
@@ -645,7 +645,7 @@
     "from": "asset:127.0.0.1:18443",
     "to": "asset:lab://certs/portal_rsa2048.pem",
     "type": "serves",
-    "evidence": "spki-sha256:51bbd8d0d054"
+    "evidence": "spki-sha256:9278a0045272"
    },
    {
     "from": "asset:lab://certs/api_ecdsa_p256.key",
@@ -663,7 +663,7 @@
     "from": "asset:lab://certs/api_ecdsa_p256.pem",
     "to": "asset:lab://certs/api_ecdsa_p256.key",
     "type": "key_match",
-    "evidence": "spki-sha256:6cd844761019"
+    "evidence": "spki-sha256:3ec795b45501"
    },
    {
     "from": "asset:lab://certs/ca_root_rsa3072.key",
@@ -681,7 +681,7 @@
     "from": "asset:lab://certs/ca_root_rsa3072.pem",
     "to": "asset:lab://certs/ca_root_rsa3072.key",
     "type": "key_match",
-    "evidence": "spki-sha256:608121d27bac"
+    "evidence": "spki-sha256:8f714a1396e9"
    },
    {
     "from": "asset:lab://certs/legacy_payment_rsa1024.key",
@@ -705,7 +705,7 @@
     "from": "asset:lab://certs/legacy_payment_rsa1024.pem",
     "to": "asset:lab://certs/legacy_payment_rsa1024.key",
     "type": "key_match",
-    "evidence": "spki-sha256:872cafd53996"
+    "evidence": "spki-sha256:8bed109fa262"
    },
    {
     "from": "asset:lab://certs/portal_rsa2048.key",
@@ -729,7 +729,7 @@
     "from": "asset:lab://certs/portal_rsa2048.pem",
     "to": "asset:lab://certs/portal_rsa2048.key",
     "type": "key_match",
-    "evidence": "spki-sha256:51bbd8d0d054"
+    "evidence": "spki-sha256:9278a0045272"
    },
    {
     "from": "asset:lab://src/legacy_gateway.js",

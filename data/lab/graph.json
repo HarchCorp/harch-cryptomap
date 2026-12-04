@@ -1,7 +1,7 @@
 {
  "schema": "harch-crypto-dependency-graph/1.0",
- "engine": "harch-crypto-engine/0.2.1",
- "generated_at": "2026-12-04T20:06:31.283799+00:00",
+ "engine": "harch-crypto-engine/0.2.2",
+ "generated_at": "2026-12-04T20:36:59.926763+00:00",
  "nodes": [
   {
    "id": "algo:ec-256",
@@ -260,7 +260,7 @@
    "from": "asset:127.0.0.1:18443",
    "to": "asset:lab://certs/portal_rsa2048.pem",
    "type": "serves",
-   "evidence": "spki-sha256:51bbd8d0d054"
+   "evidence": "spki-sha256:9278a0045272"
   },
   {
    "from": "asset:lab://certs/api_ecdsa_p256.key",
@@ -278,7 +278,7 @@
    "from": "asset:lab://certs/api_ecdsa_p256.pem",
    "to": "asset:lab://certs/api_ecdsa_p256.key",
    "type": "key_match",
-   "evidence": "spki-sha256:6cd844761019"
+   "evidence": "spki-sha256:3ec795b45501"
   },
   {
    "from": "asset:lab://certs/ca_root_rsa3072.key",
@@ -296,7 +296,7 @@
    "from": "asset:lab://certs/ca_root_rsa3072.pem",
    "to": "asset:lab://certs/ca_root_rsa3072.key",
    "type": "key_match",
-   "evidence": "spki-sha256:608121d27bac"
+   "evidence": "spki-sha256:8f714a1396e9"
   },
   {
    "from": "asset:lab://certs/legacy_payment_rsa1024.key",
@@ -320,7 +320,7 @@
    "from": "asset:lab://certs/legacy_payment_rsa1024.pem",
    "to": "asset:lab://certs/legacy_payment_rsa1024.key",
    "type": "key_match",
-   "evidence": "spki-sha256:872cafd53996"
+   "evidence": "spki-sha256:8bed109fa262"
   },
   {
    "from": "asset:lab://certs/portal_rsa2048.key",
@@ -344,7 +344,7 @@
    "from": "asset:lab://certs/portal_rsa2048.pem",
    "to": "asset:lab://certs/portal_rsa2048.key",
    "type": "key_match",
-   "evidence": "spki-sha256:51bbd8d0d054"
+   "evidence": "spki-sha256:9278a0045272"
   },
   {
    "from": "asset:lab://src/legacy_gateway.js",

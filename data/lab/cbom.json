@@ -1,7 +1,7 @@
 {
  "schema": "harch-cryptomap-cbom/0",
- "generated_at": "2026-12-04T20:06:31.287530+00:00",
- "generator": "harch-crypto-engine 0.2.1 (defensive discovery)",
+ "generated_at": "2026-12-04T20:36:59.929089+00:00",
+ "generator": "harch-crypto-engine 0.2.2 (defensive discovery)",
  "meta": {
   "scope": "lab://"
  },
@@ -22,7 +22,7 @@
    "location": "lab://certs/api_ecdsa_p256.pem",
    "protocol": null,
    "signature": "ecdsa-with-SHA256",
-   "expires": "2036-12-01T20:06:30+00:00"
+   "expires": "2036-12-01T20:36:59+00:00"
   },
   {
    "algorithm": "rsa",
@@ -40,7 +40,7 @@
    "location": "lab://certs/ca_root_rsa3072.pem",
    "protocol": null,
    "signature": "sha256WithRSAEncryption",
-   "expires": "2036-12-01T20:06:30+00:00"
+   "expires": "2036-12-01T20:36:58+00:00"
   },
   {
    "algorithm": "rsa",
@@ -58,7 +58,7 @@
    "location": "lab://certs/legacy_payment_rsa1024.pem",
    "protocol": null,
    "signature": "sha256WithRSAEncryption",
-   "expires": "2036-12-01T20:06:30+00:00"
+   "expires": "2036-12-01T20:36:59+00:00"
   },
   {
    "algorithm": "rsa",
@@ -76,7 +76,7 @@
    "location": "lab://certs/portal_rsa2048.pem",
    "protocol": null,
    "signature": "sha256WithRSAEncryption",
-   "expires": "2036-12-01T20:06:30+00:00"
+   "expires": "2036-12-01T20:36:59+00:00"
   },
   {
    "algorithm": "rsa",
@@ -148,7 +148,7 @@
    "location": "127.0.0.1:18443",
    "protocol": "TLSv1.3",
    "signature": "sha256WithRSAEncryption",
-   "expires": "2036-12-01T20:06:30+00:00"
+   "expires": "2036-12-01T20:36:59+00:00"
   }
  ]
 }

@@ -1,8 +1,8 @@
 # Cryptographic inventory and post-quantum exposure — lab report
 
-_harch-crypto-engine v0.2.1 — defensive discovery. This document is generated from a scoped inventory; it contains no claim about breaking, stressing or weakening any cryptographic mechanism._
+_harch-crypto-engine v0.2.2 — defensive discovery. This document is generated from a scoped inventory; it contains no claim about breaking, stressing or weakening any cryptographic mechanism._
 
-**Generated:** 2026-12-04 20:06 UTC  
+**Generated:** 2026-12-04 20:36 UTC  
 **Scope:** lab:// (portable demo dataset)  
 **Method:** NIST IR 8547 timeline (deprecation after 2030, disallowance after 2035); priorities computed by the documented, reproducible risk engine.
 

@@ -274,3 +274,29 @@ describe("prioritize — canonical tie-break (chantier 46 parity)", () => {
     expect(q.map((x) => x.rank)).toEqual([1, 2]);
   });
 });
+
+describe("classify — curve-only JWK names (chantier 49 parity)", () => {
+  it("resolves JOSE crv / SEC2 curve names onto the ec family", () => {
+    // mirror of the engine KB entries (harch_crypto/risk.py, v0.2.2):
+    // a JWK with crv but no alg is captured with the curve name as its
+    // algorithm — it must classify as quantum-vulnerable ec, not "unknown".
+    for (const name of ["P-256", "P-384", "P-521", "secp256r1", "prime256v1",
+                        "secp256k1", "secp384r1", "secp521r1"]) {
+      const { entry } = classify({ algorithm: name });
+      expect(entry?.family).toBe("ec");
+      expect(entry?.qv).toBe(true);
+      expect(entry?.nist).toBe("deprecated_2030");
+    }
+  });
+
+  it("scores a crv-only JWK as quantum-vulnerable with the 2030 deadline", () => {
+    // no key_size is captured for a crv-only JWK — no weak-key claim, but
+    // the mechanism is flagged (same vector as the engine test)
+    const r = score({ kind: "jwk", location: "lab://keys.json", algorithm: "P-256" },
+                    { sensitivity: 3, horizon: 2032, complexity: 2 });
+    expect(r.deadline).toBe(2030);
+    expect(r.reasons.some((x) => x.includes("quantum-vulnerable"))).toBe(true);
+    expect(r.reasons.some((x) => x.includes("below the accepted minimum"))).toBe(false);
+    expect(r.score).toBeGreaterThan(0);
+  });
+});

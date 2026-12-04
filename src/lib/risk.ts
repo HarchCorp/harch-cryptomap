@@ -86,6 +86,18 @@ export const KB: Record<string, KBEntry> = {
   "ml-kem": { family: "ml-kem", qv: false, min_ok: 0, nist: "pqc_standard" },
   "ml-dsa": { family: "ml-dsa", qv: false, min_ok: 0, nist: "pqc_standard" },
   "slh-dsa": { family: "slh-dsa", qv: false, min_ok: 0, nist: "pqc_standard" },
+  // Curve names (JOSE "crv", SEC2/OID names) — mirror of the engine KB
+  // (chantier 49 / engine finding 4): a JWK with crv but no alg is captured
+  // with the curve name as its algorithm; without these entries it scored
+  // 0 as "unknown" despite being a quantum-vulnerable public-key mechanism.
+  "p-256": { family: "ec", qv: true, min_ok: 256, nist: "deprecated_2030" },
+  "p-384": { family: "ec", qv: true, min_ok: 256, nist: "deprecated_2030" },
+  "p-521": { family: "ec", qv: true, min_ok: 256, nist: "deprecated_2030" },
+  secp256r1: { family: "ec", qv: true, min_ok: 256, nist: "deprecated_2030" },
+  prime256v1: { family: "ec", qv: true, min_ok: 256, nist: "deprecated_2030" },
+  secp256k1: { family: "ec", qv: true, min_ok: 256, nist: "deprecated_2030" },
+  secp384r1: { family: "ec", qv: true, min_ok: 256, nist: "deprecated_2030" },
+  secp521r1: { family: "ec", qv: true, min_ok: 256, nist: "deprecated_2030" },
 };
 
 export const NIST_DATES: Record<string, number | null> = {

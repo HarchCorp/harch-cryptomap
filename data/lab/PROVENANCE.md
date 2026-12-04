@@ -4,7 +4,7 @@ This dataset is **generated** — do not edit by hand.
 
 - Generator: `lab/export_demo.py` in
   [HarchCorp/harch-crypto-engine](https://github.com/HarchCorp/harch-crypto-engine)
-  (v0.2.1)
+  (v0.2.2)
 - Command: `python3 lab/export_demo.py` → copies the JSON files and the
   Markdown report here (`scripts/refresh_demo.sh` does it in one step)
 - **The convention is machine-enforced (chantier 46, 2026-12-05)**: this CI
@@ -23,7 +23,7 @@ This dataset is **generated** — do not edit by hand.
   reference for the application's TypeScript port (`src/lib/risk.ts`).
   Parity is enforced by `src/tests/risk-parity.test.ts` — including the
   canonical tie-break (score desc, then location, id) both engines share
-  since engine v0.2.1.
+  since engine v0.2.2 (curve-name KB entries mirrored).
 
 ## Files
 
