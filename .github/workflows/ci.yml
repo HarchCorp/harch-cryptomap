@@ -31,7 +31,7 @@ jobs:
     # was design-mitigated and VLM-verified but never machine-checked.
     # Loads each route at 390x844 against the production build and fails
     # on any page-level horizontal overflow.
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # playwright 1.57 has no chromium build for 26.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
