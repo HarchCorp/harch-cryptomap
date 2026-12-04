@@ -49,16 +49,43 @@ describe("classify — knowledge-base resolution", () => {
     expect(classify({ algorithm: "ecdsa", signature: null }).entry?.family).toBe("ec");
   });
 
-  it("falls back to an 'unknown' entry for unlisted prefixed names", () => {
-    // "ml-kem-768" is not an exact KB key; the ml- prefix yields an unknown
-    // status (NOT pqc_standard). Documents current port behavior — verify
-    // against the Python engine if the dataset ever contains composite PQC
-    // names, then add them to the KB on both sides.
-    const { entry, algoKey } = classify({ algorithm: "ml-kem-768" });
-    expect(algoKey).toBe("ml-");
+  it("resolves parameterized PQC names onto their families (coordinated with the Python engine)", () => {
+    // Coordinated alignment 2026-12-05 (roadmap rank 4), identical change in
+    // harch-crypto-engine risk.py + unit vectors in its tests: parameterized
+    // PQC names resolve to their family instead of "unknown" (the bare
+    // "ml-" prefix key never existed in the KB).
+    const vectors: Array<[string, string]> = [
+      ["ml-kem-768", "ml-kem"],
+      ["ml-kem-1024", "ml-kem"],
+      ["ml-dsa-65", "ml-dsa"],
+      ["ml-dsa-87", "ml-dsa"],
+      ["slh-dsa-sha2-256s", "slh-dsa"],
+      ["slh-dsa-shake-128s", "slh-dsa"],
+    ];
+    for (const [name, family] of vectors) {
+      const { entry, algoKey } = classify({ algorithm: name });
+      expect(entry?.family).toBe(family);
+      expect(entry?.nist).toBe("pqc_standard");
+      expect(entry?.qv).toBe(false);
+      expect(entry?.min_ok).toBe(0);
+      expect(algoKey).toBe(family);
+    }
+  });
+
+  it("keeps a prefixed-but-unlisted name 'unknown' (e.g. ml-anything-else)", () => {
+    // an ml- name whose family segment is NOT a KB family stays unknown —
+    // the fallback remains honest for genuinely new schemes.
+    const { entry, algoKey } = classify({ algorithm: "ml-totally-new" });
+    expect(algoKey).toBe("ml-totally");
     expect(entry?.qv).toBe(false);
     expect(entry?.min_ok).toBe(0);
     expect(entry?.nist).toBe("unknown");
+  });
+
+  it("keeps hybrid TLS group names unclassified (transport-layer decision)", () => {
+    // X25519MLKEM768 (hybrid TLS group, no separator): no prefix family
+    // applies — the transport layer classifies composites, not the KB.
+    expect(classify({ algorithm: "x25519mlkem768" }).entry).toBeNull();
   });
 
   it("returns no entry for a genuinely unknown algorithm", () => {

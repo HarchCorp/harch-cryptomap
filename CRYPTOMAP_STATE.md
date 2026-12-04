@@ -2,7 +2,7 @@
 
 ## Status
 
-Healthy and green — 35/35 tests, lint/typecheck/build clean; **Chantier 35 (2026-12-04): conversion path added** — homepage section "From the lab to your estate" linking the demonstrated methodology to the purchasable fixed-fee assessment (harchsecurity.tech/en/pqc-assessment), plus footer ecosystem link. Last updated 2026-12-04.
+Healthy and green — **37/37 tests**, lint/typecheck clean; **2026-12-05: coordinated classification alignment with the engine (roadmap rank 4)** — parameterized PQC names (`ml-kem-768`, `ml-dsa-65`, `slh-dsa-sha2-256s`) resolve to their families on both sides, with parity vectors. Chantier 35 (2026-12-04): conversion path live. Last updated 2026-12-05.
 
 ## What the project is
 
@@ -46,6 +46,20 @@ renders the migration queue, the system-level dependency graph (frozen contract
 - Nothing broken at HEAD. Open items are ranked under "Findings not yet fixed".
 
 ## Work completed this session
+
+1. **Classification alignment (roadmap rank 4, coordinated with
+   harch-crypto-engine)**: `src/lib/risk.ts` classify now resolves
+   parameterized PQC names to their family (`ml-kem-768` → ml-kem,
+   `ml-dsa-65` → ml-dsa, `slh-dsa-sha2-256s` → slh-dsa via the new
+   `slh-dsa` prefix) — identical change in the engine's `risk.py`. The old
+   test documenting the "ml- prefix yields unknown" behavior was replaced by
+   the aligned vectors + fallback + hybrid-group tests. Verified: 37/37
+   vitest (3 new expectations groups), `tsc --noEmit` clean, `eslint .`
+   clean; engine side 64/64 unit + selftest 31/31 + fresh demo export
+   identical to the committed `data/lab/` dataset modulo per-run noise
+   (no parameterized names in the dataset → zero drift).
+
+## Work completed in previous sessions
 
 | SHA | Message |
 |---|---|

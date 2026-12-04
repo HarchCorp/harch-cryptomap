@@ -123,9 +123,16 @@ export function classify(asset: ClassifiableAsset): { entry: KBEntry | null; alg
   for (const key of [algo, sig, algo.replace(/ /g, "")]) {
     if (key in KB) return { entry: KB[key], algoKey: key };
   }
-  for (const prefix of ["rsa", "ec", "ed25519", "dilithium", "ml-", "sha1", "sha-1"]) {
+  // families by prefix
+  // (coordinated alignment 2026-12-05, roadmap rank 4: parameterized PQC
+  // names must resolve to their family — ml-kem-768 → ml-kem, ml-dsa-65 →
+  // ml-dsa, slh-dsa-sha2-256s → slh-dsa — instead of falling to "unknown"
+  // because the bare prefix key "ml-" does not exist in the KB; identical in
+  // harch-crypto-engine risk.py.)
+  for (const prefix of ["rsa", "ec", "ed25519", "dilithium", "ml-", "slh-dsa", "sha1", "sha-1"]) {
     if (algo.startsWith(prefix)) {
-      const fam = prefix === "dilithium" ? "ml-dsa" : prefix === "sha-1" ? "sha1" : prefix;
+      let fam = prefix === "dilithium" ? "ml-dsa" : prefix === "sha-1" ? "sha1" : prefix;
+      if (prefix === "ml-") fam = algo.split("-").slice(0, 2).join("-");
       const entry = KB[fam] ?? { family: algo, qv: false, min_ok: 0, nist: "unknown" };
       return { entry, algoKey: fam };
     }
