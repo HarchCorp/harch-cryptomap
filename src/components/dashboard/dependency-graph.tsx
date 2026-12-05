@@ -67,7 +67,9 @@ const EDGE_RENDER_ORDER: EdgeType[] = ["protects", "uses_algorithm", "issued_by"
 const KIND_LABEL: Record<string, string> = {
   certificate: "certificates",
   "private-key": "private keys",
+  "public-key": "public keys",
   "tls-endpoint": "tls endpoints",
+  "ssh-host-key": "ssh host keys",
   jwk: "jwk",
   jwt: "jwt",
   source: "source references",

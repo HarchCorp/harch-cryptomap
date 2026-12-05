@@ -189,6 +189,32 @@ describe("parseGraph", () => {
     expect(g.edges.some((e) => e.from === "asset:src" && e.type === "uses_algorithm")).toBe(true);
   });
 
+  it("parses the engine v0.2.3 kinds (public-key, ssh-host-key) — chantier 53", () => {
+    // engine 0.2.3 adds the `public-key` kind (PEM SPKI + OpenSSH .pub) and
+    // gives ssh-host-key endpoints SPKI fingerprints — both must parse and
+    // keep their edges (additive contract extension, ADR-E007).
+    const raw = clone(FIXTURE);
+    raw.nodes.push({
+      id: "asset:portal.pub", type: "public-key", label: "portal_rsa2048.pub",
+      location: "lab://pubkeys/portal_rsa2048.pub", algorithm: "ssh-rsa", key_size: 2048,
+    });
+    raw.nodes.push({
+      id: "asset:ssh-host", type: "ssh-host-key", label: "host.harch:22",
+      location: "host.harch:22", algorithm: "ssh-rsa", key_size: 2048,
+    });
+    raw.edges.push({ from: "asset:cert", to: "asset:portal.pub", type: "key_match", evidence: "spki-sha256:abcdef123456" });
+    raw.edges.push({ from: "asset:portal.pub", to: "asset:key", type: "key_match", evidence: "spki-sha256:abcdef123456" });
+    raw.edges.push({ from: "asset:ssh-host", to: "asset:cert", type: "serves", evidence: "spki-sha256:abcdef123456" });
+    const g = parseGraph(raw);
+    const pub = g.nodes.find((n) => n.id === "asset:portal.pub");
+    const ssh = g.nodes.find((n) => n.id === "asset:ssh-host");
+    expect(pub?.type).toBe("public-key");
+    expect(ssh?.type).toBe("ssh-host-key");
+    expect(g.edges.some((e) => e.from === "asset:ssh-host" && e.type === "serves")).toBe(true);
+    // the key_match chain cert -> public key -> private key survives
+    expect(g.edges.filter((e) => e.type === "key_match")).toHaveLength(3);
+  });
+
   it("drops malformed chain entries instead of throwing", () => {
     const raw = clone(FIXTURE);
     raw.chains.push({ system: "sys:portal", path: [] }); // empty path

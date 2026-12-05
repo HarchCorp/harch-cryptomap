@@ -1,7 +1,7 @@
 {
  "schema": "harch-crypto-dependency-graph/1.0",
- "engine": "harch-crypto-engine/0.2.2",
- "generated_at": "2026-12-04T20:36:59.926763+00:00",
+ "engine": "harch-crypto-engine/0.2.3",
+ "generated_at": "2026-12-05T19:54:47.872495+00:00",
  "nodes": [
   {
    "id": "algo:ec-256",
@@ -17,6 +17,14 @@
    "label": "EC",
    "family": "ec",
    "key_size": null,
+   "quantum_vulnerable": true
+  },
+  {
+   "id": "algo:ed25519-256",
+   "type": "algorithm",
+   "label": "ED25519 256",
+   "family": "ed25519",
+   "key_size": 256,
    "quantum_vulnerable": true
   },
   {
@@ -148,6 +156,30 @@
    "key_size": 2048
   },
   {
+   "id": "asset:lab://pubkeys/api_ecdsa_p256.pub.pem",
+   "type": "public-key",
+   "label": "api_ecdsa_p256.pub.pem",
+   "location": "lab://pubkeys/api_ecdsa_p256.pub.pem",
+   "algorithm": "id-ecPublicKey",
+   "key_size": 256
+  },
+  {
+   "id": "asset:lab://pubkeys/deploy_ed25519.pub",
+   "type": "public-key",
+   "label": "deploy_ed25519.pub",
+   "location": "lab://pubkeys/deploy_ed25519.pub",
+   "algorithm": "ssh-ed25519",
+   "key_size": 256
+  },
+  {
+   "id": "asset:lab://pubkeys/portal_rsa2048.pub",
+   "type": "public-key",
+   "label": "portal_rsa2048.pub",
+   "location": "lab://pubkeys/portal_rsa2048.pub",
+   "algorithm": "ssh-rsa",
+   "key_size": 2048
+  },
+  {
    "id": "asset:lab://src/legacy_gateway.js",
    "type": "source-reference",
    "label": "legacy_gateway.js",
@@ -209,6 +241,11 @@
    "label": "customer portal sessions"
   },
   {
+   "id": "sys:deploy-pipeline-access",
+   "type": "system",
+   "label": "deploy pipeline access"
+  },
+  {
    "id": "sys:internal-api-authentication",
    "type": "system",
    "label": "internal API authentication"
@@ -260,7 +297,7 @@
    "from": "asset:127.0.0.1:18443",
    "to": "asset:lab://certs/portal_rsa2048.pem",
    "type": "serves",
-   "evidence": "spki-sha256:9278a0045272"
+   "evidence": "spki-sha256:ed1408aa930f"
   },
   {
    "from": "asset:lab://certs/api_ecdsa_p256.key",
@@ -278,7 +315,13 @@
    "from": "asset:lab://certs/api_ecdsa_p256.pem",
    "to": "asset:lab://certs/api_ecdsa_p256.key",
    "type": "key_match",
-   "evidence": "spki-sha256:3ec795b45501"
+   "evidence": "spki-sha256:a7cb4177484d"
+  },
+  {
+   "from": "asset:lab://certs/api_ecdsa_p256.pem",
+   "to": "asset:lab://pubkeys/api_ecdsa_p256.pub.pem",
+   "type": "key_match",
+   "evidence": "spki-sha256:a7cb4177484d"
   },
   {
    "from": "asset:lab://certs/ca_root_rsa3072.key",
@@ -296,7 +339,7 @@
    "from": "asset:lab://certs/ca_root_rsa3072.pem",
    "to": "asset:lab://certs/ca_root_rsa3072.key",
    "type": "key_match",
-   "evidence": "spki-sha256:8f714a1396e9"
+   "evidence": "spki-sha256:9612a9f84e0f"
   },
   {
    "from": "asset:lab://certs/legacy_payment_rsa1024.key",
@@ -320,7 +363,7 @@
    "from": "asset:lab://certs/legacy_payment_rsa1024.pem",
    "to": "asset:lab://certs/legacy_payment_rsa1024.key",
    "type": "key_match",
-   "evidence": "spki-sha256:8bed109fa262"
+   "evidence": "spki-sha256:4a241be23769"
   },
   {
    "from": "asset:lab://certs/portal_rsa2048.key",
@@ -344,7 +387,43 @@
    "from": "asset:lab://certs/portal_rsa2048.pem",
    "to": "asset:lab://certs/portal_rsa2048.key",
    "type": "key_match",
-   "evidence": "spki-sha256:9278a0045272"
+   "evidence": "spki-sha256:ed1408aa930f"
+  },
+  {
+   "from": "asset:lab://certs/portal_rsa2048.pem",
+   "to": "asset:lab://pubkeys/portal_rsa2048.pub",
+   "type": "key_match",
+   "evidence": "spki-sha256:ed1408aa930f"
+  },
+  {
+   "from": "asset:lab://pubkeys/api_ecdsa_p256.pub.pem",
+   "to": "algo:ec-256",
+   "type": "uses_algorithm",
+   "evidence": "inventory"
+  },
+  {
+   "from": "asset:lab://pubkeys/api_ecdsa_p256.pub.pem",
+   "to": "asset:lab://certs/api_ecdsa_p256.key",
+   "type": "key_match",
+   "evidence": "spki-sha256:a7cb4177484d"
+  },
+  {
+   "from": "asset:lab://pubkeys/deploy_ed25519.pub",
+   "to": "algo:ed25519-256",
+   "type": "uses_algorithm",
+   "evidence": "inventory"
+  },
+  {
+   "from": "asset:lab://pubkeys/portal_rsa2048.pub",
+   "to": "algo:rsa-2048",
+   "type": "uses_algorithm",
+   "evidence": "inventory"
+  },
+  {
+   "from": "asset:lab://pubkeys/portal_rsa2048.pub",
+   "to": "asset:lab://certs/portal_rsa2048.key",
+   "type": "key_match",
+   "evidence": "spki-sha256:ed1408aa930f"
   },
   {
    "from": "asset:lab://src/legacy_gateway.js",
@@ -395,8 +474,26 @@
    "evidence": "asset-register"
   },
   {
+   "from": "sys:customer-portal-sessions",
+   "to": "asset:lab://pubkeys/portal_rsa2048.pub",
+   "type": "protects",
+   "evidence": "asset-register"
+  },
+  {
+   "from": "sys:deploy-pipeline-access",
+   "to": "asset:lab://pubkeys/deploy_ed25519.pub",
+   "type": "protects",
+   "evidence": "asset-register"
+  },
+  {
    "from": "sys:internal-api-authentication",
    "to": "asset:lab://certs/api_ecdsa_p256.pem",
+   "type": "protects",
+   "evidence": "asset-register"
+  },
+  {
+   "from": "sys:internal-api-authentication",
+   "to": "asset:lab://pubkeys/api_ecdsa_p256.pub.pem",
    "type": "protects",
    "evidence": "asset-register"
   },
@@ -562,6 +659,24 @@
    "paths_count": 1
   },
   {
+   "system": "sys:deploy-pipeline-access",
+   "trigger": "quantum-deprecation",
+   "deadline": 2030,
+   "path": [
+    "sys:deploy-pipeline-access",
+    "asset:lab://pubkeys/deploy_ed25519.pub",
+    "algo:ed25519-256"
+   ],
+   "score": 92,
+   "reasons": [
+    "quantum-vulnerable public-key mechanism (Shor) — deprecated after 2030, disallowed after 2035 (NIST IR 8547)",
+    "protected data must stay confidential past 2033 — harvest-now-decrypt-later exposure",
+    "confidentiality horizon (2033) exceeds the mechanism's disallowance date",
+    "replacement complexity tier 2/3 — longer work starts earlier"
+   ],
+   "paths_count": 1
+  },
+  {
    "system": "sys:customer-portal-sessions",
    "trigger": "quantum-deprecation",
    "deadline": 2030,
@@ -577,7 +692,7 @@
     "confidentiality horizon (2032) exceeds the mechanism's disallowance date",
     "replacement complexity tier 2/3 — longer work starts earlier"
    ],
-   "paths_count": 2
+   "paths_count": 6
   },
   {
    "system": "sys:portal-session-tokens",
@@ -613,7 +728,7 @@
     "protected data must stay confidential past 2030 — harvest-now-decrypt-later exposure",
     "replacement complexity tier 2/3 — longer work starts earlier"
    ],
-   "paths_count": 2
+   "paths_count": 6
   }
  ]
 }

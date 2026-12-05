@@ -88,6 +88,36 @@ describe("classify — knowledge-base resolution", () => {
     expect(classify({ algorithm: "x25519mlkem768" }).entry).toBeNull();
   });
 
+  it("resolves the seven KB entries the TS side was missing (v0.2.3 parity, chantier 53)", () => {
+    // these existed in the Python KB but not here: an asset carrying one of
+    // them scored 0 "unknown" in the product while the engine scored it
+    const md5 = classify({ algorithm: "md5" });
+    expect(md5.entry?.nist).toBe("broken"); // classically broken, not unknown
+    expect(md5.entry?.family).toBe("md5");
+    expect(md5.entry?.qv).toBe(false);
+    for (const algo of ["dsa", "ssh-dss", "x25519", "x448", "ed448"] as const) {
+      const { entry } = classify({ algorithm: algo });
+      expect(entry?.qv, algo).toBe(true);
+      expect(entry?.nist, algo).toBe("deprecated_2030");
+    }
+    expect(classify({ algorithm: "md5withrsaencryption" }).entry?.family).toBe("rsa");
+    // DSS SSH host keys and X25519 endpoints are user-visible since engine
+    // v0.2.3 records their wire properties — the families must match Python
+    expect(classify({ algorithm: "ssh-dss" }).entry?.family).toBe("dsa");
+    expect(classify({ algorithm: "x25519" }).entry?.family).toBe("x25519");
+  });
+
+  it("classifies case-insensitively through the KB fallback (v0.2.3, mirrors _KB_LOWER)", () => {
+    // 'id-ecPublicKey' reached the KB only in exact case; a bare public key
+    // carries no signature field to rescue it — the fallback mirrors the
+    // engine's _KB_LOWER so both engines agree on every casing
+    const bare = classify({ algorithm: "id-ecPublicKey" });
+    expect(bare.entry?.family).toBe("ec");
+    expect(bare.entry?.qv).toBe(true);
+    expect(classify({ algorithm: "id-ecpublickey" }).entry?.family).toBe("ec");
+    expect(classify({ algorithm: "RSAENCRYPTION" }).entry?.family).toBe("rsa");
+  });
+
   it("returns no entry for a genuinely unknown algorithm", () => {
     expect(classify({ algorithm: "scrypt-magic" }).entry).toBeNull();
   });

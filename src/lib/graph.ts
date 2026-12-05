@@ -20,11 +20,17 @@
 
 export const GRAPH_SCHEMA = "harch-crypto-dependency-graph/1.0";
 
-/** Asset node types — the inventory kinds named by the contract. */
+/** Asset node types — the inventory kinds named by the contract. The
+ * contract keeps schema 1.0 while the engine v0.2.3 adds two kinds
+ * additively (chantier 53): published public keys ("public-key", from PEM
+ * SPKI + OpenSSH .pub files) and SSH host keys as first-class endpoints
+ * (they now carry SPKI fingerprints and can originate `serves` edges). */
 export const ASSET_KINDS = [
   "certificate",
   "private-key",
+  "public-key",
   "tls-endpoint",
+  "ssh-host-key",
   "jwk",
   "jwt",
   "source",

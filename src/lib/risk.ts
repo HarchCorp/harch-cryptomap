@@ -79,6 +79,18 @@ export const KB: Record<string, KBEntry> = {
   sha1: { family: "sha1", qv: false, min_ok: 0, nist: "disallowed_2030" },
   sha256withrsaencryption: { family: "rsa", qv: true, min_ok: 2048, nist: "deprecated_2030" },
   sha1withrsaencryption: { family: "rsa", qv: true, min_ok: 2048, nist: "deprecated_2030" },
+  // v0.2.3 parity (chantier 53): these seven entries existed in the Python
+  // KB but not here — an asset whose algorithm is one of them scored 0 as
+  // "unknown" in the product while the engine scored it (md5 = classically
+  // broken, dsa/ssh-dss = quantum-vulnerable, x25519/x448/ed448 =
+  // quantum-vulnerable). Same published properties on both sides.
+  "md5withrsaencryption": { family: "rsa", qv: true, min_ok: 2048, nist: "deprecated_2030" },
+  md5: { family: "md5", qv: false, min_ok: 0, nist: "broken" },
+  dsa: { family: "dsa", qv: true, min_ok: 2048, nist: "deprecated_2030" },
+  "ssh-dss": { family: "dsa", qv: true, min_ok: 2048, nist: "deprecated_2030" },
+  x25519: { family: "x25519", qv: true, min_ok: 256, nist: "deprecated_2030" },
+  x448: { family: "x448", qv: true, min_ok: 448, nist: "deprecated_2030" },
+  ed448: { family: "ed25519", qv: true, min_ok: 448, nist: "deprecated_2030" },
   sha2: { family: "sha2", qv: false, min_ok: 0, nist: "ok" },
   "sha-256": { family: "sha2", qv: false, min_ok: 0, nist: "ok" },
   aes: { family: "aes", qv: false, min_ok: 128, nist: "ok" },
@@ -128,12 +140,21 @@ export interface ClassifiableAsset {
   signature?: string | null;
 }
 
+/** Case-insensitive view of the KB — mirrors the engine's _KB_LOWER. */
+const KB_LOWER: Record<string, KBEntry> = Object.fromEntries(
+  Object.entries(KB).map(([k, v]) => [k.toLowerCase(), v]),
+);
+
 /** Map an inventory asset onto the knowledge base. */
 export function classify(asset: ClassifiableAsset): { entry: KBEntry | null; algoKey: string } {
   const algo = (asset.algorithm ?? "").toLowerCase();
   const sig = (asset.signature ?? "").toLowerCase();
   for (const key of [algo, sig, algo.replace(/ /g, "")]) {
     if (key in KB) return { entry: KB[key], algoKey: key };
+    // case-insensitive fallback (v0.2.3, mirrors the engine's _KB_LOWER):
+    // "id-ecPublicKey"/"rsaEncryption" reached the KB only in exact case,
+    // and a bare public key carries no signature field to rescue it
+    if (key in KB_LOWER) return { entry: KB_LOWER[key], algoKey: key };
   }
   // families by prefix
   // (coordinated alignment 2026-12-05, roadmap rank 4: parameterized PQC
