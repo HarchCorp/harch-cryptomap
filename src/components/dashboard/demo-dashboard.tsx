@@ -67,8 +67,9 @@ export function DemoDashboard() {
               <KindBars assets={inventory.assets} />
             </div>
             <p className="mt-6 font-mono text-[11px] leading-5 text-muted-foreground">
-              Five read-only collectors: certificates and keys on disk, live
-              TLS endpoints, SSH host keys, JOSE artefacts, source references.
+              Five read-only collectors: certificates, keys and published public
+              keys on disk, live TLS endpoints, SSH host keys, JOSE artefacts,
+              source references.
             </p>
           </CardContent>
         </Card>

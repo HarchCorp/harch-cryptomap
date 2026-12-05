@@ -10,7 +10,7 @@ const STEPS = [
     icon: Search,
     n: "01",
     title: "Discover",
-    body: "Inventory where the estate depends on cryptographic mechanisms: X.509 certificates and keys on disk, live TLS endpoints, SSH host keys, JOSE artefacts (JWT/JWK), and cryptographic references in source code.",
+    body: "Inventory where the estate depends on cryptographic mechanisms: X.509 certificates, keys and published public keys on disk, live TLS endpoints, SSH host keys, JOSE artefacts (JWT/JWK), and cryptographic references in source code.",
   },
   {
     icon: ListOrdered,

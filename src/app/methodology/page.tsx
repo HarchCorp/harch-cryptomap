@@ -186,8 +186,8 @@ export default function MethodologyPage() {
               </tr>
               <tr>
                 <td className="px-4 py-3 font-mono text-xs font-bold text-primary">key_match</td>
-                <td className="px-4 py-3 text-xs text-foreground">certificate → private key</td>
-                <td className="px-4 py-3 text-xs leading-5 text-muted-foreground">the SPKI SHA-256 fingerprints match (evidence: spki-sha256 prefix)</td>
+                <td className="px-4 py-3 text-xs text-foreground">certificate → private key · certificate → public key · public key → private key</td>
+                <td className="px-4 py-3 text-xs leading-5 text-muted-foreground">the SPKI SHA-256 fingerprints match (evidence: spki-sha256 prefix); since engine v0.2.3 published public keys (PEM SPKI, OpenSSH .pub) participate — the certificate publishes that key material, the public half belongs to that private key</td>
               </tr>
               <tr>
                 <td className="px-4 py-3 font-mono text-xs font-bold text-primary">issued_by</td>
@@ -196,8 +196,8 @@ export default function MethodologyPage() {
               </tr>
               <tr>
                 <td className="px-4 py-3 font-mono text-xs font-bold text-primary">serves</td>
-                <td className="px-4 py-3 text-xs text-foreground">TLS endpoint → certificate</td>
-                <td className="px-4 py-3 text-xs leading-5 text-muted-foreground">the live endpoint presented that certificate&apos;s SPKI (evidence: spki-sha256 prefix)</td>
+                <td className="px-4 py-3 text-xs text-foreground">TLS endpoint → certificate · SSH host key → certificate</td>
+                <td className="px-4 py-3 text-xs leading-5 text-muted-foreground">the live endpoint presented that certificate&apos;s SPKI (evidence: spki-sha256 prefix); since engine v0.2.3 SSH host keys carry their fingerprint from the SSH wire format (RFC 4253/5656/8709), so an SSH endpoint whose host key matches an inventory certificate links to it too</td>
               </tr>
               <tr>
                 <td className="px-4 py-3 font-mono text-xs font-bold text-primary">uses_algorithm</td>
