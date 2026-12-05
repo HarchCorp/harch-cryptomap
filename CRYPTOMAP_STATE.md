@@ -2,7 +2,7 @@
 
 ## Status
 
-Healthy and green — **41/41 tests**, lint/typecheck/build clean, viewport policy machine-checked at 390px; dataset pins engine **v0.2.2** (crv-only JWK classification mirrored — a P-256 JWK no longer scores 0 as "unknown" on either side); provenance machine-enforced in CI on both sides. Last updated 2026-12-05.
+Healthy and green — **44/44 tests**, lint/typecheck/build clean, viewport policy machine-checked at 390px (3/3 routes, 0px overflow); dataset pins engine **v0.2.3** (chantier 53 coordinated release); provenance machine-enforced in CI on both sides. **2026-12-06 (chantier 53): the TS side caught up with the engine — seven KB entries the port was missing (md5, dsa/ssh-dss, x25519/x448/ed448, md5withrsaencryption) + case-insensitive KB fallback mirror; the parser accepts the engine's new `public-key` and `ssh-host-key` kinds (they would have been silently dropped); dataset refreshed from the released tag. Deployment target `app.harchsecurity.tech`: the Vercel project does NOT exist yet (founder-gated; the builder verified the build exits 0 from this repo).** Last updated 2026-12-06.
 
 ## What the project is
 
@@ -121,27 +121,58 @@ All three pushed to `origin/main`, GPG-signed (EDDSA key 68A0…60F2, verified `
 Commands and observed results (bun 1.x present at `/usr/local/bin/bun`):
 
 - `bun install` → 436 packages, 3.9 s
-- `bun run test` → `Test Files 3 passed (3)`, `Tests 35 passed (35)`
+- `bun run test` → `Test Files 3 passed (3)`, `Tests 44 passed (44)`
+  (chantier 53: was 41; +2 KB-parity vector tests, +1 parser test for the
+  engine v0.2.3 kinds)
 - `bun run lint` (eslint .) → exit 0
 - `bun run typecheck` (tsc --noEmit) → exit 0
-- `bun run build` → exit 0, `/demo` prerendered; verified in `.next/server/app/demo.html`
-  that the map now contains the `SOURCE REFERENCES` group and the source-file assets
-  (before the fix those 4 nodes were dropped before render).
+- `bun run build` → exit 0, `/demo` prerendered
+- `node scripts/viewport_check.mjs` (against `next start`) → 3/3 routes PASS
+  at 390×844, 0px horizontal overflow
+- Dataset refresh (chantier 53): `bash scripts/refresh_demo.sh
+  ../harch-crypto-engine` → dataset pins `harch-crypto-engine/0.2.3`; vitest
+  44/44 immediately after the refresh (TS/Python parity holds on the new
+  dataset, including the three `public-key` assets)
+
+## Chantier 53 — TS parity + additive contract kinds (2026-12-06)
+
+Coordinated with the engine's v0.2.3 release (same window; the dataset pins
+the released tag, so CI stays green on both sides at every step):
+
+- **Seven KB entries the TS port was missing** (`md5` — classically broken,
+  not unknown; `dsa`/`ssh-dss`; `x25519`/`x448`/`ed448`;
+  `md5withrsaencryption`): an asset carrying one of them scored 0 "unknown"
+  in the product while the engine scored it. Real parity defect, made
+  user-visible by the engine's SSH/public-key work.
+- **Case-insensitive KB fallback** (`KB_LOWER`) mirrors the engine's
+  `_KB_LOWER`: `id-ecPublicKey`/`rsaEncryption` previously resolved only in
+  exact case, and a bare public key carries no signature field to rescue it.
+- **Parser accepts `public-key` and `ssh-host-key`** (`ASSET_KINDS` +
+  column labels): unknown kinds are dropped at parse — without this, a
+  refreshed dataset would have silently lost every public-key asset (the
+  same data-loss class the `source-reference` alias mechanism fixed).
+- **Methodology page documents the extended edge semantics** (key_match
+  cert → public key → private key; serves from an SSH host key via the wire
+  format); home/demo collector copy mentions published public keys.
+- Contract stays `harch-crypto-dependency-graph/1.0` — additive, recorded in
+  harch-crypto-docs ADR-E007.
 
 ## Findings not yet fixed (ranked)
 
-1. **Composite PQC names classify as unknown.** `classify("ml-kem-768")` hits the `ml-`
-   prefix, `KB["ml-"]` misses, and the fallback entry gets `nist: "unknown"` — scored as
-   unknown (no PQC status, deadline null) instead of `pqc_standard`. Pinned as current
-   behavior in `src/tests/risk-scoring.test.ts` with a comment. Needs verification against
-   the Python engine (cross-repo); fix on both sides by adding composite names to the KB.
+1. ~~Composite PQC names classify as unknown~~ **DONE (2026-12-05, chantier
+   46/49 coordinated)**: parameterized names + curve names resolve to their
+   families on BOTH sides, parity-tested.
 2. ~~0px mobile overflow policy has no automated enforcement~~ **DONE (2026-12-05, chantier 48)**: `scripts/viewport_check.mjs` + CI `viewport` job — each route loaded at 390×844 against the production build, page-level `scrollWidth > clientWidth` fails the build (internal scroll containers excluded by design; detector negative-tested with an injected 600px element).
 3. ~~ChainDetail edge lookup can collide~~ **DONE (2026-12-05, chantier 48)**: edges grouped per pair and rendered ALL (identity `from>to>type`, deterministic order by type) — no evidence silently dropped when a node pair carries multiple edge types.
-4. **KB dead key.** `KB["rsaEncryption"]` (mixed case) is unreachable — `classify`
-   lowercases input first; the `rsa` prefix resolves identically. Cosmetic; align with the
-   engine's KB when convenient.
+4. ~~KB dead key `rsaEncryption`~~ **DONE (chantier 53)**: the case-insensitive
+   KB fallback resolves every casing; the dead-key remark is obsolete (the
+   engine keeps its exact-case entry for the same reason).
 5. **SVG tooltips are hover-only.** Node/edge `<title>`s are not keyboard-reachable; the
    chain list (real buttons, `aria-expanded`) carries the same information, so impact is low.
+6. **`ssh-host-key` columns render, but no dataset ships SSH assets yet** —
+   the demo dataset has no live sshd (deliberate: the lab selftest stays
+   sshd-free). The kind is parser- and layout-ready (chantier 53); SSH
+   evidence appears only when a real scan inventories an SSH endpoint.
 
 ## Blockers & access limitations
 
@@ -154,11 +185,11 @@ Commands and observed results (bun 1.x present at `/usr/local/bin/bun`):
 
 ## Exact next steps (ranked)
 
-1. Verify `classify` behavior for composite PQC names ("ml-kem-768", "ml-dsa-65") against
-   `harch_crypto/risk.py`; add the names to both KBs or a shared prefix rule (finding #1).
-2. Add a Playwright-based 390 px overflow assertion for `/demo` to CI (finding #2).
-3. Key `edgeByKey` on `${from}>${to}>${type}` once the engine can emit multi-type pairs
-   (finding #3).
-4. Inspect open issues/PRs on GitHub once access is available (not possible this session).
-5. Vercel deployment for `app.harchsecurity.tech` remains pending (DNS + runbook live in
-   harch-crypto-docs — other repo's scope).
+1. ~~Composite PQC names parity~~ done (2026-12-05). ~~390px CI gate~~ done
+   (2026-12-05). ~~KB parity + additive kinds (engine v0.2.3)~~ done
+   (2026-12-06, chantier 53).
+2. Vercel deployment for `app.harchsecurity.tech` remains pending — the
+   project does not exist yet (founder-gated; DNS ready; the Vercel builder
+   already verified the build exits 0 from this repo during the 2026-12-06
+   import check).
+3. Inspect open issues/PRs on GitHub once access is available.
